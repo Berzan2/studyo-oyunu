@@ -5,26 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Piksel Stüdyo — Oyun Stüdyosu Yönetimi</title>
+  <title>Stüdyo Hayatı — Oyun Stüdyosu Yönetimi</title>
   <style>
     :root {
-      --bg: #eef2f6;
-      --paper: #fffdf8;
-      --panel: #ffffff;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --border: #1e293b;
-      --soft-border: #cbd5e1;
-      --blue: #2563eb;
-      --blue-soft: #dbeafe;
-      --green: #16a34a;
-      --green-soft: #dcfce7;
+      --bg: #f4efe6;
+      --surface: #fffdf9;
+      --surface-2: #f7f2e8;
+      --ink: #24211e;
+      --muted: #726a61;
+      --line: #dfd5c5;
+      --line-strong: #c6b8a3;
+      --accent: #2f6fed;
+      --accent-soft: #e9f0ff;
+      --green: #1f9d55;
+      --green-soft: #e6f7ee;
       --amber: #d97706;
       --amber-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
+      --red: #d63b3b;
+      --red-soft: #fdecec;
       --purple: #7c3aed;
-      --purple-soft: #ede9fe;
+      --purple-soft: #f2ebff;
+      --shadow: 0 4px 16px rgba(36, 33, 30, 0.08);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -47,10 +48,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #dce5ef;
+      background: #e6dfd4;
       color: var(--ink);
-      font-family: ui-monospace, "SF Mono", Menlo, Monaco, "Courier New", monospace;
-      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -68,63 +69,29 @@
       touch-action: manipulation;
     }
 
-    .game-root {
+    .app {
       max-width: 520px;
       height: 100dvh;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      background: #e6dfd3;
+      background: #e9e1d4;
       position: relative;
-      box-shadow: 0 0 30px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 0 36px rgba(24, 20, 16, 0.14);
     }
 
-    /* Pixel Retro Button Style */
-    .px-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 40px;
-      padding: 6px 10px;
-      background: var(--panel);
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 3px 0 var(--border);
-      font-weight: 800;
-      font-size: 12.5px;
-      transition: transform 0.06s ease, box-shadow 0.06s ease;
-    }
-
-    .px-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--border);
-    }
-
-    .px-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .px-btn.primary { background: var(--blue); color: #fff; }
-    .px-btn.green { background: var(--green); color: #fff; }
-    .px-btn.amber { background: var(--amber); color: #fff; }
-    .px-btn.red { background: var(--red); color: #fff; }
-    .px-btn.soft-red { background: var(--red-soft); color: var(--red); }
-    .px-btn.active { background: var(--amber-soft); color: #92400e; }
-    .px-btn.sm { min-height: 34px; padding: 4px 9px; font-size: 11.5px; box-shadow: 0 2px 0 var(--border); }
-    .px-btn.block { width: 100%; }
-
-    /* Top HUD */
+    /* TOP HUD */
     .hud {
-      background: var(--paper);
-      border-bottom: 2px solid var(--border);
-      padding: calc(8px + var(--safe-top)) 10px 8px;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--line);
+      padding: calc(7px + var(--safe-top)) 10px 7px;
       z-index: 20;
       flex-shrink: 0;
     }
 
-    .hud-row1 {
+    .hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -132,339 +99,415 @@
       margin-bottom: 6px;
     }
 
-    .studio-tag {
+    .studio-id {
       display: flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
     }
 
-    .studio-badge {
-      background: var(--blue);
+    .studio-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #fff;
-      border: 2px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-weight: 900;
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
     }
 
-    .studio-title {
-      font-weight: 900;
-      font-size: 13.5px;
+    .studio-name {
+      font-weight: 800;
+      font-size: 14px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .hud-right-tools {
+    .studio-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .time-cluster {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
-    .date-chip {
-      background: var(--amber-soft);
-      border: 2px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 7px;
+    .date-badge {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 4px 8px;
       font-size: 11.5px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      overflow: hidden;
     }
 
-    .sound-btn {
-      width: 30px;
-      height: 28px;
-      border: 2px solid var(--border);
-      border-radius: 6px;
-      background: var(--panel);
-      display: flex;
+    .date-prog {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .spd-btn {
+      min-width: 34px;
+      height: 29px;
+      padding: 0 7px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line-strong);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+    }
+
+    .spd-btn.on {
+      background: var(--accent-soft);
+      border-color: #93b4f8;
+      color: var(--accent);
+    }
+
+    .spd-btn.paused {
+      background: var(--amber-soft);
+      border-color: #f3c46b;
+      color: #b45309;
     }
 
     .hud-stats {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 0.8fr;
+      grid-template-columns: 1.35fr 1fr 0.85fr;
       gap: 6px;
     }
 
-    .stat-pill {
-      background: #f8fafc;
-      border: 2px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 7px;
+    .stat {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 4px 8px;
       min-width: 0;
     }
 
-    .stat-pill.danger {
+    .stat.neg {
       background: var(--red-soft);
-      border-color: var(--red);
+      border-color: #f5b5b5;
     }
 
-    .stat-k {
+    .stat-lbl {
       font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
-    .stat-v {
+    .stat-val {
       font-size: 13.5px;
-      font-weight: 900;
-      margin-top: 1px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 1px;
     }
 
     .c-green { color: var(--green); }
     .c-red { color: var(--red); }
+    .c-blue { color: var(--accent); }
     .c-purple { color: var(--purple); }
-    .c-blue { color: var(--blue); }
+    .c-amber { color: var(--amber); }
 
-    .debt-alert {
+    .debt-strip {
       display: none;
-      margin-top: 6px;
+      margin-top: 5px;
       background: var(--red-soft);
-      border: 2px solid var(--red);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #991b1b;
-    }
-
-    .debt-alert.show { display: block; }
-
-    /* Center Stage (Pixel Canvas) */
-    .stage-wrap {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      background: #d9cfc1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #officeCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      touch-action: manipulation;
-    }
-
-    /* Floating overlays on the canvas */
-    .stage-top-overlay {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 5;
-    }
-
-    .mini-hud-card {
-      pointer-events: auto;
-      background: rgba(255, 253, 248, 0.94);
-      border: 2px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 9px;
-      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.25);
-    }
-
-    .proj-bar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      gap: 6px;
-    }
-
-    .px-progress {
-      height: 11px;
-      background: #e2e8f0;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .px-progress-fill {
-      height: 100%;
-      transition: width 0.2s linear;
-    }
-
-    .stage-hint {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .ticker-pill {
-      pointer-events: auto;
-      background: rgba(255, 253, 248, 0.92);
-      border: 2px solid var(--border);
-      border-radius: 7px;
+      border: 1.5px solid #f09e9e;
+      color: #9b1c1c;
+      border-radius: 8px;
       padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
-      max-width: 100%;
+    }
+    .debt-strip.show { display: block; }
+
+    /* STAGE */
+    .stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #dfd4c2 0%, #cfc1ab 100%);
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+    }
+
+    .overlay-top {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(198, 184, 163, 0.9);
+      border-radius: 13px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 12px rgba(36, 33, 30, 0.09);
+    }
+
+    .proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: #e7dfd2;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.16s linear;
+    }
+
+    .req-pill {
+      pointer-events: auto;
+      align-self: flex-start;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: pulseReq 1.8s infinite;
+    }
+
+    @keyframes pulseReq {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .overlay-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .news-ticker {
+      pointer-events: auto;
+      flex: 1;
+      background: rgba(36, 33, 30, 0.84);
+      color: #fffdf9;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    /* Bottom Dock */
-    .dock {
-      background: var(--paper);
-      border-top: 2px solid var(--border);
-      padding: 8px 10px calc(8px + var(--safe-bottom));
-      z-index: 20;
-      flex-shrink: 0;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .time-controls {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr 0.7fr;
-      gap: 7px;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
       gap: 6px;
     }
 
-    .nav-item {
-      min-height: 46px;
-      background: #f1f5f9;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 2px 0 var(--border);
+    .news-tag {
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* BOTTOM DOCK */
+    .dock {
+      background: rgba(255, 253, 249, 0.98);
+      border-top: 1.5px solid var(--line);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      z-index: 20;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .nav-btn {
+      min-height: 50px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
       position: relative;
+      transition: background 0.12s ease, transform 0.08s ease;
     }
 
-    .nav-item:active {
-      transform: translateY(1px);
-      box-shadow: 0 1px 0 var(--border);
-    }
+    .nav-btn:active { transform: scale(0.95); }
 
-    .nav-item.active {
-      background: var(--blue-soft);
-      color: var(--blue);
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .nav-ico {
-      font-size: 16px;
+      font-size: 19px;
       line-height: 1;
     }
 
     .nav-dot {
       position: absolute;
-      top: 4px;
-      right: 5px;
+      top: 5px;
+      right: 12px;
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--red);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #fff;
     }
 
-    /* Drawer / Modal Overlay */
-    .sheet-backdrop {
+    /* BUTTONS */
+    .btn {
+      min-height: 42px;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.12s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-soft { background: var(--surface-2); border: 1.5px solid var(--line-strong); color: var(--ink); }
+    .btn-soft-red { background: var(--red-soft); border: 1.5px solid #f4b6b6; color: var(--red); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* SHEETS & MODALS */
+    .backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.42);
+      background: rgba(24, 20, 16, 0.46);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       padding: 10px;
     }
 
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .backdrop.open { display: flex; }
 
     .sheet {
       width: 100%;
       max-width: 500px;
-      max-height: 82dvh;
-      background: var(--paper);
-      border: 3px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 6px 0 var(--border);
+      max-height: 84dvh;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(24, 20, 16, 0.25);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: popUp 0.14s ease-out;
+      animation: rise 0.16s ease-out;
     }
 
-    @keyframes popUp {
-      from { transform: translateY(18px); opacity: 0.6; }
+    @keyframes rise {
+      from { transform: translateY(20px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
     }
 
     .sheet-head {
+      padding: 13px 14px;
+      border-bottom: 1.5px solid var(--line);
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 12px;
-      background: #f1f5f9;
-      border-bottom: 2px solid var(--border);
       flex-shrink: 0;
     }
 
     .sheet-title {
-      font-size: 15px;
-      font-weight: 900;
+      font-size: 15.5px;
+      font-weight: 800;
       margin: 0;
     }
 
-    .close-x {
+    .close-btn {
       width: 32px;
       height: 32px;
-      border: 2px solid var(--border);
-      border-radius: 7px;
+      border-radius: 9px;
       background: #fff;
-      font-weight: 900;
-      font-size: 15px;
+      border: 1.5px solid var(--line-strong);
+      font-weight: 800;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .sheet-body {
-      padding: 12px;
+      padding: 12px 14px calc(14px + var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
@@ -472,21 +515,30 @@
       gap: 10px;
     }
 
-    .box {
+    .card {
       background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 9px;
-      padding: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
     }
 
-    .box-soft {
-      background: #f8fafc;
-      border: 2px solid var(--soft-border);
-      border-radius: 9px;
-      padding: 9px;
+    .card-soft {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 11px;
     }
 
-    .row-between {
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 3px 0 -3px;
+    }
+
+    .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -494,21 +546,21 @@
     }
 
     .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 5px;
-      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 99px;
       font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
     }
 
-    .b-blue { background: var(--blue-soft); color: #1d4ed8; }
-    .b-green { background: var(--green-soft); color: #15803d; }
+    .b-blue { background: var(--accent-soft); color: var(--accent); }
+    .b-green { background: var(--green-soft); color: var(--green); }
     .b-amber { background: var(--amber-soft); color: #b45309; }
-    .b-red { background: var(--red-soft); color: #b91c1c; }
-    .b-purple { background: var(--purple-soft); color: #6d28d9; }
-    .b-gray { background: #e2e8f0; color: #334155; }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+    .b-gray { background: #ece6dc; color: #5c554d; }
 
     .opt-grid {
       display: grid;
@@ -516,217 +568,246 @@
       gap: 7px;
     }
 
-    .opt-grid.c3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .opt-grid.c3 { grid-template-columns: repeat(3, 1fr); }
 
-    .opt-tile {
-      background: #fff;
-      border: 2px solid var(--soft-border);
-      border-radius: 8px;
-      padding: 8px 6px;
+    .opt {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 8px;
       text-align: left;
-      min-height: 44px;
+      min-height: 46px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 2px;
     }
 
-    .opt-tile.sel {
-      background: var(--blue-soft);
-      border-color: var(--border);
-      box-shadow: 0 2px 0 var(--border);
+    .opt.sel {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #1d4ed8;
     }
 
-    .opt-tile strong { font-size: 12px; }
-    .opt-tile small { font-size: 10.5px; color: var(--muted); }
+    .opt.locked {
+      opacity: 0.55;
+      background: #f1ede6;
+    }
 
-    .px-input {
+    .opt strong { font-size: 12.5px; }
+    .opt small { font-size: 10.5px; color: var(--muted); }
+    .opt.sel small { color: var(--accent); }
+
+    .txt-inp {
       width: 100%;
       min-height: 44px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 8px 12px;
       font-size: 15px;
       font-weight: 700;
       background: #fff;
       outline: none;
     }
 
-    .px-input:focus {
-      background: #eff6ff;
-    }
+    .txt-inp:focus { border-color: var(--accent); }
 
-    .metrics-4 {
+    .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
-    .m-chip {
-      background: #f8fafc;
-      border: 2px solid var(--border);
-      border-radius: 7px;
-      padding: 5px 4px;
+    .metric {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 4px;
       text-align: center;
     }
 
-    .m-chip span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; }
-    .m-chip strong { display: block; font-size: 13px; font-weight: 900; margin-top: 1px; }
+    .metric span { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .metric strong { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; }
 
-    .score-sq {
-      width: 44px;
-      height: 44px;
-      border: 2px solid var(--border);
-      border-radius: 8px;
+    .score-pill {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
       font-weight: 900;
+      font-size: 16px;
       flex-shrink: 0;
     }
 
-    .s-hi { background: var(--green-soft); color: #15803d; }
-    .s-mid { background: var(--blue-soft); color: #1d4ed8; }
-    .s-lo { background: var(--amber-soft); color: #b45309; }
-    .s-bad { background: var(--red-soft); color: #b91c1c; }
+    .s-hi { background: var(--green-soft); color: var(--green); border: 1.5px solid #9ce2bc; }
+    .s-mid { background: var(--accent-soft); color: var(--accent); border: 1.5px solid #b6cffc; }
+    .s-lo { background: var(--amber-soft); color: #b45309; border: 1.5px solid #f7d58b; }
+    .s-bad { background: var(--red-soft); color: var(--red); border: 1.5px solid #f5b5b5; }
 
-    .sec-lbl {
+    .mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      font-weight: 900;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 2px 0 -4px;
+      margin-top: 4px;
     }
 
+    .mini-bar {
+      flex: 1;
+      height: 6px;
+      background: #e7dfd2;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-bar > div { height: 100%; border-radius: 99px; }
+
+    .gap-btns { display: flex; gap: 8px; }
+    .gap-btns > * { flex: 1; }
     .muted { color: var(--muted); }
-    .fw9 { font-weight: 900; }
-    .gap-row { display: flex; gap: 7px; }
-    .gap-row > * { flex: 1; }
+    .fw8 { font-weight: 800; }
   </style>
 </head>
 <body>
-  <div class="game-root">
+  <div class="app">
     <!-- TOP HUD -->
     <header class="hud">
-      <div class="hud-row1">
-        <div class="studio-tag">
-          <span class="studio-badge">16-BIT</span>
-          <span class="studio-title" id="hudStudioName">Pencere Stüdyo</span>
+      <div class="hud-top">
+        <div class="studio-id">
+          <div class="studio-logo">🎮</div>
+          <div style="min-width:0;">
+            <div class="studio-name" id="hudName">Pencere Stüdyo</div>
+            <div class="studio-sub" id="hudSub">Ev-Ofis • 1/3 Masa</div>
+          </div>
         </div>
-        <div class="hud-right-tools">
-          <span class="date-chip" id="hudDate">H1 • G1</span>
-          <button class="sound-btn" id="btnSound" title="Ses">🔊</button>
+        <div class="time-cluster">
+          <div class="date-badge" id="hudDate">
+            <span id="hudDateText">Y1 • H1</span>
+            <div class="date-prog" id="hudDayProg"></div>
+          </div>
+          <button class="spd-btn on" id="btnPause" title="Duraklat/Devam">⏸</button>
+          <button class="spd-btn" id="btnSpeed" title="Hız">1x</button>
+          <button class="spd-btn" id="btnSound" title="Ses">🔊</button>
         </div>
       </div>
 
       <div class="hud-stats">
-        <div class="stat-pill" id="hudCashBox">
-          <div class="stat-k"><span>KASA</span><span id="hudDailyIn" class="c-green"></span></div>
-          <div class="stat-v c-green" id="hudCash">25.000 ₺</div>
+        <div class="stat" id="hudCashBox">
+          <div class="stat-lbl"><span>KASA</span><span id="hudRevMini" class="c-green"></span></div>
+          <div class="stat-val c-green" id="hudCash">30.000 ₺</div>
         </div>
-        <div class="stat-pill">
-          <div class="stat-k"><span>GİDER</span><span id="hudRentIn">6g</span></div>
-          <div class="stat-v" id="hudExpense">1.500 ₺</div>
+        <div class="stat">
+          <div class="stat-lbl"><span>HAFTALIK</span><span id="hudRentIn">6g</span></div>
+          <div class="stat-val" id="hudExp">1.500 ₺</div>
         </div>
-        <div class="stat-pill">
-          <div class="stat-k"><span>TAKİPÇİ</span></div>
-          <div class="stat-v c-purple" id="hudFans">60</div>
+        <div class="stat">
+          <div class="stat-lbl"><span>TAKİPÇİ</span></div>
+          <div class="stat-val c-purple" id="hudFans">80</div>
         </div>
       </div>
 
-      <div class="debt-alert" id="hudDebtAlert">
-        ⚠️ Kasa ekside! -10.000 ₺ sınırında stüdyo iflas eder.
+      <div class="debt-strip" id="hudDebt">
+        ⚠️ Kasa ekside! -12.000 ₺ sınırında stüdyo iflas eder.
       </div>
     </header>
 
-    <!-- LIVE PIXEL OFFICE STAGE -->
-    <div class="stage-wrap">
-      <canvas id="officeCanvas"></canvas>
+    <!-- LIVE 2.5D ISOMETRIC OFFICE STAGE -->
+    <div class="stage">
+      <canvas id="gameCanvas"></canvas>
 
-      <!-- Floating Active Project Bar or Quick Start -->
-      <div class="stage-top-overlay" id="stageTopOverlay"></div>
+      <div class="overlay-top" id="stageTop"></div>
 
-      <!-- Bottom Ticker inside Stage -->
-      <div class="stage-hint">
-        <div class="ticker-pill" id="stageTicker">💡 Ofise dokunarak ekibe destek ver!</div>
+      <div class="overlay-bottom">
+        <button class="news-ticker" id="btnTickerNews">
+          <span class="news-tag">HABER</span>
+          <span id="tickerText" style="overflow:hidden; text-overflow:ellipsis;">Stüdyo kapılarını açtı! Piyasaya göz atıp ilk oyununu planla.</span>
+        </button>
       </div>
     </div>
 
     <!-- BOTTOM DOCK -->
-    <footer class="dock">
-      <div class="time-controls">
-        <button class="px-btn primary" id="btnNextDay">▶ 1 Gün İlerle</button>
-        <button class="px-btn" id="btnPlayPause">⏱ Akış</button>
-        <button class="px-btn" id="btnSpeed">1x</button>
-      </div>
-
-      <div class="nav-grid">
-        <button class="nav-item" data-sheet="project">
-          <span class="nav-ico">🎮</span>
-          <span>Proje</span>
-          <span class="nav-dot" id="dotProject" style="display:none;"></span>
-        </button>
-        <button class="nav-item" data-sheet="team">
-          <span class="nav-ico">👥</span>
-          <span>Ekip</span>
-        </button>
-        <button class="nav-item" data-sheet="office">
-          <span class="nav-ico">🪑</span>
-          <span>Ofis</span>
-        </button>
-        <button class="nav-item" data-sheet="games">
-          <span class="nav-ico">🏆</span>
-          <span>Oyunlar</span>
-        </button>
-      </div>
-    </footer>
+    <nav class="dock">
+      <button class="nav-btn" data-sheet="project">
+        <span class="nav-ico">🕹️</span>
+        <span>Proje</span>
+        <span class="nav-dot" id="dotProj" style="display:none;"></span>
+      </button>
+      <button class="nav-btn" data-sheet="market">
+        <span class="nav-ico">📺</span>
+        <span>Piyasa</span>
+        <span class="nav-dot" id="dotNews" style="display:none;"></span>
+      </button>
+      <button class="nav-btn" data-sheet="team">
+        <span class="nav-ico">👥</span>
+        <span>Ekip</span>
+        <span class="nav-dot" id="dotTeam" style="display:none;"></span>
+      </button>
+      <button class="nav-btn" data-sheet="office">
+        <span class="nav-ico">🪑</span>
+        <span>Ofis</span>
+      </button>
+      <button class="nav-btn" data-sheet="games">
+        <span class="nav-ico">🏆</span>
+        <span>Oyunlar</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- GENERIC DRAWER SHEET -->
-  <div class="sheet-backdrop" id="mainSheet">
+  <!-- MAIN DRAWER SHEET -->
+  <div class="backdrop" id="mainSheet">
     <div class="sheet">
       <div class="sheet-head">
         <h2 class="sheet-title" id="sheetTitle">Menü</h2>
-        <button class="close-x" id="btnCloseSheet">✕</button>
+        <button class="close-btn" id="btnCloseSheet">✕</button>
       </div>
       <div class="sheet-body" id="sheetBody"></div>
     </div>
   </div>
 
-  <!-- LAUNCH GAME MODAL -->
-  <div class="sheet-backdrop" id="launchSheet">
+  <!-- WORKER REQUEST / EVENT MODAL -->
+  <div class="backdrop" id="eventSheet">
     <div class="sheet">
-      <div class="sheet-head">
+      <div class="sheet-head" style="background:var(--amber-soft);">
+        <h2 class="sheet-title" id="eventTitle">💬 Çalışan İsteği</h2>
+        <button class="close-btn" id="btnCloseEvent">✕</button>
+      </div>
+      <div class="sheet-body" id="eventBody"></div>
+    </div>
+  </div>
+
+  <!-- LAUNCH GAME MODAL -->
+  <div class="backdrop" id="launchSheet">
+    <div class="sheet">
+      <div class="sheet-head" style="background:var(--green-soft);">
         <h2 class="sheet-title">🎉 Oyun Yayına Hazır!</h2>
       </div>
       <div class="sheet-body">
-        <div id="launchDesc" style="font-size:12.5px; font-weight:700;"></div>
-        <div class="sec-lbl">Oyun Adı</div>
+        <div id="launchSummary" style="font-size:13px; font-weight:600;"></div>
+        <div class="sec-title">Oyun Adı</div>
         <div style="display:flex; gap:7px;">
-          <input type="text" id="inpGameTitle" class="px-input" maxlength="28" placeholder="Oyun adı yaz..." />
-          <button class="px-btn" id="btnRandTitle" style="flex-shrink:0; padding:0 12px;">🎲</button>
+          <input type="text" id="inpTitle" class="txt-inp" maxlength="28" placeholder="Oyun adını yaz..." />
+          <button class="btn btn-soft" id="btnRandTitle" style="flex-shrink:0; padding:0 12px;">🎲</button>
         </div>
-        <div class="metrics-4" id="launchMetrics"></div>
-        <button class="px-btn green block" id="btnPublish">🚀 Piyasaya Sür</button>
+        <div class="metrics" id="launchMetrics"></div>
+        <button class="btn btn-green btn-block" id="btnPublish">🚀 Piyasaya Sür</button>
       </div>
     </div>
   </div>
 
   <!-- REVIEW MODAL -->
-  <div class="sheet-backdrop" id="reviewSheet">
+  <div class="backdrop" id="reviewSheet">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title">📰 İnceleme Puanları</h2>
+        <h2 class="sheet-title">📰 İnceleme Sonuçları</h2>
       </div>
       <div class="sheet-body" id="reviewBody"></div>
     </div>
   </div>
 
   <!-- BANKRUPT MODAL -->
-  <div class="sheet-backdrop" id="bankruptSheet">
+  <div class="backdrop" id="bankruptSheet">
     <div class="sheet">
       <div class="sheet-head" style="background:var(--red-soft);">
         <h2 class="sheet-title c-red">📉 Stüdyo İflas Etti</h2>
@@ -739,14 +820,49 @@
     (function () {
       'use strict';
 
-      const SAVE_KEY = 'piksel_studyo_save_v1';
-      const BANKRUPT_LIMIT = -10000;
+      const SAVE_KEY = 'studyo_hayati_v2';
+      const BANKRUPT_LIMIT = -12000;
 
-      // --- GAME DATA ---
-      const SCALES = [
-        { id: 'mini', name: 'Mini', cost: 1500, work: { d: 34, c: 42, p: 24 }, revMult: 1.0, bugRate: 0.14 },
-        { id: 'standard', name: 'Standart', cost: 6000, work: { d: 86, c: 110, p: 62 }, revMult: 2.8, bugRate: 0.22 },
-        { id: 'big', name: 'Büyük', cost: 18000, work: { d: 190, c: 240, p: 135 }, revMult: 7.0, bugRate: 0.30 }
+      // ============================================================
+      // GAME CONTENT & PLATFORMS (PC + CONSOLES + HANDHELD + MOBILE)
+      // ============================================================
+      const PLATFORMS = [
+        {
+          id: 'pc', name: 'PC (Masaüstü)', short: 'PC', ico: '🖥️',
+          license: 0, unlockDay: 1, retireDay: 9999, share: 30,
+          favGenres: ['simulasyon', 'strateji', 'rpg'],
+          desc: 'Lisans ücretsiz. Simülasyon ve Strateji oyuncuları çok güçlü.'
+        },
+        {
+          id: 'mobil', name: 'Cep (Mobil)', short: 'Mobil', ico: '📱',
+          license: 3500, unlockDay: 1, retireDay: 9999, share: 32,
+          favGenres: ['bulmaca', 'simulasyon', 'aksiyon'],
+          desc: 'Geniş kitle, düşük geliştirme maliyeti. Bulmaca çok tutar.'
+        },
+        {
+          id: 'nintek', name: 'Nintek El', short: 'Nintek', ico: '🎮',
+          license: 8500, unlockDay: 1, retireDay: 240, share: 20,
+          favGenres: ['rpg', 'bulmaca', 'macera'],
+          desc: 'El konsolu! RPG ve Macera oyunları burada yüksek puan ve satış görür.'
+        },
+        {
+          id: 'playbox', name: 'PlayBox S', short: 'PlayBox', ico: '⬛',
+          license: 15000, unlockDay: 1, retireDay: 260, share: 26,
+          favGenres: ['aksiyon', 'rpg', 'macera'],
+          desc: 'Ev konsolu. Aksiyon ve RPG projelerinde satış patlaması yaşatır.'
+        },
+        {
+          id: 'novastation', name: 'NovaStation 5', short: 'Nova5', ico: '⚪',
+          license: 26000, unlockDay: 75, retireDay: 9999, share: 36,
+          favGenres: ['aksiyon', 'macera', 'rpg'],
+          desc: 'Yeni nesil dev konsol! Yüksek bütçeli oyunlarda devasa gelir.'
+        },
+        {
+          id: 'nintek2', name: 'Nintek Switcher', short: 'Switcher', ico: '🕹️',
+          license: 22000, unlockDay: 140, retireDay: 9999, share: 34,
+          favGenres: ['simulasyon', 'rpg', 'bulmaca'],
+          desc: 'Hibrit yeni nesil el konsolu. Aile, Simülasyon ve RPG severlerin gözdesi.'
+        }
       ];
 
       const GENRES = [
@@ -754,168 +870,252 @@
         { id: 'simulasyon', name: 'Simülasyon', ico: '🏗️' },
         { id: 'rpg', name: 'RPG', ico: '🧭' },
         { id: 'bulmaca', name: 'Bulmaca', ico: '🧩' },
-        { id: 'strateji', name: 'Strateji', ico: '♟️' }
+        { id: 'strateji', name: 'Strateji', ico: '♟️' },
+        { id: 'macera', name: 'Macera', ico: '🗺️' }
       ];
 
       const THEMES = [
-        { id: 'ofis', name: 'Ofis', ico: '💼' },
-        { id: 'sehir', name: 'Şehir', ico: '🏙️' },
+        { id: 'ofis', name: 'Ofis & Girişim', ico: '💼' },
+        { id: 'sehir', name: 'Şehir & Hayat', ico: '🏙️' },
         { id: 'bilimkurgu', name: 'Bilim Kurgu', ico: '🚀' },
-        { id: 'dedektif', name: 'Dedektif', ico: '🔎' },
-        { id: 'mutfak', name: 'Mutfak', ico: '☕' },
-        { id: 'tarih', name: 'Tarih', ico: '⛵' }
+        { id: 'dedektif', name: 'Dedektiflik', ico: '🔎' },
+        { id: 'mutfak', name: 'Mutfak & Kafe', ico: '☕' },
+        { id: 'fantastik', name: 'Fantastik', ico: '🐉' },
+        { id: 'tarih', name: 'Tarih & Deniz', ico: '⛵' }
+      ];
+
+      const SCALES = [
+        { id: 'mini', name: 'Bağımsız', cost: 2000, work: { d: 42, c: 50, p: 32 }, revMult: 1.0, bugRate: 0.13 },
+        { id: 'standard', name: 'Orta', cost: 7500, work: { d: 105, c: 125, p: 78 }, revMult: 2.9, bugRate: 0.21 },
+        { id: 'aaa', name: 'Büyük (AA)', cost: 22000, work: { d: 220, c: 270, p: 165 }, revMult: 7.4, bugRate: 0.28 }
+      ];
+
+      const FOCUSES = [
+        { id: 'balanced', name: 'Dengeli', desc: 'Her aşama eşit ağırlıkta' },
+        { id: 'gameplay', name: 'Oynanış', desc: 'Kod & mekanik +20% kalite' },
+        { id: 'art', name: 'Sanat & Hikaye', desc: 'Tasarım & atmosfer +20%' },
+        { id: 'polish', name: 'Sıfır Hata', desc: 'Cila +25%, hata riski yarıya iner' }
       ];
 
       const SYNERGY = {
-        aksiyon: { bilimkurgu: 1.3, dedektif: 0.6, sehir: 0.6, ofis: -0.7, mutfak: 0, tarih: 0.6 },
-        simulasyon: { ofis: 1.3, sehir: 1.3, mutfak: 1.3, tarih: 0.6, bilimkurgu: 0.6, dedektif: -0.7 },
-        rpg: { bilimkurgu: 1.3, tarih: 1.3, dedektif: 1.3, sehir: 0, ofis: -0.7, mutfak: 0 },
-        bulmaca: { dedektif: 1.3, ofis: 0.6, mutfak: 1.3, sehir: 0.6, bilimkurgu: 0.6, tarih: 0 },
-        strateji: { sehir: 1.3, tarih: 1.3, bilimkurgu: 1.3, ofis: 0.6, mutfak: 0, dedektif: -0.7 }
+        aksiyon:    { bilimkurgu: 1.3, fantastik: 1.2, dedektif: 0.5, sehir: 0.6, ofis: -0.7, mutfak: -0.3, tarih: 0.7 },
+        simulasyon: { ofis: 1.3, sehir: 1.3, mutfak: 1.3, tarih: 0.6, bilimkurgu: 0.5, dedektif: -0.6, fantastik: 0.2 },
+        rpg:        { fantastik: 1.4, bilimkurgu: 1.3, tarih: 1.2, dedektif: 0.8, sehir: 0.1, ofis: -0.7, mutfak: -0.2 },
+        bulmaca:    { dedektif: 1.3, mutfak: 1.2, ofis: 0.7, sehir: 0.6, bilimkurgu: 0.6, fantastik: 0.4, tarih: 0.2 },
+        strateji:   { tarih: 1.4, bilimkurgu: 1.3, sehir: 1.2, fantastik: 0.9, ofis: 0.6, mutfak: -0.3, dedektif: -0.6 },
+        macera:     { dedektif: 1.3, fantastik: 1.3, tarih: 1.2, bilimkurgu: 1.1, sehir: 0.6, mutfak: 0.3, ofis: -0.5 }
       };
 
       const OFFICES = [
-        { lv: 0, name: 'Ev-Ofis', cap: 2, rent: 1500, price: 0, bonus: 0, desc: '3 masa (Sen + 2 çalışan).' },
-        { lv: 1, name: 'Ferah Stüdyo', cap: 4, rent: 3800, price: 12000, bonus: 0.14, desc: '5 masa, +%14 satış prestiji.' },
-        { lv: 2, name: 'Oyun Katı', cap: 5, rent: 7500, price: 32000, bonus: 0.30, desc: '6 tam masa, +%30 satış prestiji.' }
+        { lv: 0, name: 'Ev-Ofis', cap: 2, rent: 1500, price: 0, bonus: 0, desc: '3 çalışma masası (Sen + 2 çalışan).' },
+        { lv: 1, name: 'Ferah Stüdyo', cap: 4, rent: 4000, price: 14000, bonus: 0.15, desc: '5 masa, geniş dinlenme alanı, +%15 satış.' },
+        { lv: 2, name: 'Geliştirici Katı', cap: 5, rent: 8200, price: 38000, bonus: 0.32, desc: '6 tam masa, prestijli stüdyo, +%32 satış.' }
       ];
 
       const EQUIPMENT = [
-        { id: 'desk', name: 'Ergonomik Koltuklar', price: 3500, desc: 'Hız +%15 (Ofiste mavi koltuklar).', speed: 0.15, d: 0, c: 0, p: 0, bugRed: 0, score: 0 },
-        { id: 'monitors', name: 'Çift Monitör Seti', price: 6500, desc: 'Kod +3/g, hata -%20 (Masalara 2. ekran).', speed: 0, d: 0, c: 3, p: 0, bugRed: 0.20, score: 0 },
-        { id: 'coffee', name: 'Espresso Köşesi', price: 9500, desc: 'Tasarım +3, Cila +2 (Ofise kahve barı).', speed: 0, d: 3, c: 0, p: 2, bugRed: 0, score: 0 },
-        { id: 'qa_lab', name: 'Arcade & Test Köşesi', price: 15000, desc: 'Cila +4, hata temizleme (Ofise atari).', speed: 0, d: 0, c: 0, p: 4, bugRed: 0.25, score: 0.2 },
-        { id: 'engine', name: 'Sunucu & Motor', price: 28000, desc: 'Kod +6, hız +%15, puan +0.35.', speed: 0.15, d: 1, c: 6, p: 1, bugRed: 0.10, score: 0.35 },
-        { id: 'audio', name: 'Ses & Müzik Köşesi', price: 45000, desc: 'Tasarım +6, Cila +5, puan +0.45.', speed: 0, d: 6, c: 0, p: 5, bugRed: 0, score: 0.45 }
+        { id: 'ergo', name: 'Ergonomik Koltuklar', price: 4000, desc: 'Çalışan enerjisi %25 daha yavaş düşer, hız +%12.', speed: 0.12, d: 0, c: 0, p: 0, bugRed: 0, score: 0, energySave: 0.25 },
+        { id: 'monitors', name: 'Çift Monitör Kurulumu', price: 7000, desc: 'Kod +3/gün, hata -%20 (Masalara 2. ekran).', speed: 0, d: 0, c: 3, p: 0, bugRed: 0.20, score: 0, energySave: 0 },
+        { id: 'espresso', name: 'Espresso Barı', price: 9500, desc: 'Kahve molasında enerji 2 kat hızlı dolar, Tasarım +3.', speed: 0, d: 3, c: 0, p: 1, bugRed: 0, score: 0, energySave: 0 },
+        { id: 'sofa', name: 'Dinlenme Koltuğu', price: 12000, desc: 'Çalışanlar molada koltuğa geçer, moral hızla yükselir.', speed: 0, d: 1, c: 0, p: 3, bugRed: 0, score: 0.15, energySave: 0.1 },
+        { id: 'arcade', name: 'Atari & Oyun Köşesi', price: 17500, desc: 'Cila +4, ekip morali +yüksek, ofise atari eklenir.', speed: 0.08, d: 2, c: 0, p: 4, bugRed: 0.15, score: 0.25, energySave: 0 },
+        { id: 'devkit', name: 'Gelişmiş Oyun Motoru', price: 30000, desc: 'Kod +6, hız +%15, inceleme puanı +0.4.', speed: 0.15, d: 2, c: 6, p: 2, bugRed: 0.15, score: 0.40, energySave: 0 }
       ];
 
       const ROLES = [
-        { role: 'Junior Kodcu', hire: 2400, sal: 1050, d: 1, c: 4, p: 1 },
-        { role: 'Tasarımcı', hire: 3400, sal: 1350, d: 5, c: 1, p: 2 },
-        { role: 'QA Testçi', hire: 3000, sal: 1200, d: 1, c: 2, p: 5 },
-        { role: 'Piksel Sanatçı', hire: 4600, sal: 1650, d: 4, c: 1, p: 4 },
-        { role: 'Kıdemli Kodcu', hire: 8500, sal: 2800, d: 2, c: 9, p: 3 },
-        { role: 'Baş Tasarımcı', hire: 9200, sal: 3000, d: 9, c: 2, p: 4 }
+        { role: 'Junior Kodcu', hire: 2600, sal: 1100, d: 2, c: 5, p: 2 },
+        { role: 'Oyun Tasarımcısı', hire: 3600, sal: 1400, d: 6, c: 2, p: 2 },
+        { role: 'QA & Test Uzmanı', hire: 3200, sal: 1250, d: 2, c: 2, p: 6 },
+        { role: '2D/Piksel Sanatçı', hire: 4800, sal: 1700, d: 5, c: 1, p: 5 },
+        { role: 'Kıdemli Yazılımcı', hire: 9000, sal: 2900, d: 3, c: 10, p: 4 },
+        { role: 'Baş Tasarımcı', hire: 9800, sal: 3100, d: 10, c: 3, p: 4 }
       ];
 
-      const NAMES_F = ['Deniz', 'Ece', 'Mert', 'Selin', 'Kerem', 'Zeynep', 'Bora', 'Elif', 'Arda', 'Cansu', 'Emre', 'Defne', 'Ozan', 'Kaan'];
-      const NAMES_L = ['Yılmaz', 'Kaya', 'Demir', 'Çelik', 'Aydın', 'Arslan', 'Koç', 'Şahin', 'Güneş', 'Polat'];
-      const SHIRTS = ['#e11d48', '#2563eb', '#16a34a', '#9333ea', '#ea580c', '#0891b2', '#ca8a04'];
-      const HAIRS = ['#292524', '#78350f', '#b45309', '#1e293b', '#9a3412', '#4c1d95'];
+      const CONTRACTS = [
+        { id: 'c1', name: 'Arayüz Temizliği', days: 5, pay: 3200, desc: 'Bir girişim için hızlı menü tasarımı.' },
+        { id: 'c2', name: 'Mobil Oyun Portu', days: 8, pay: 6200, desc: 'Küçük bir bulmaca oyununu telefona uyarla.' },
+        { id: 'c3', name: 'Hata Ayıklama Desteği', days: 6, pay: 4600, desc: 'Yayıncı firmanın acil QA testi.' }
+      ];
 
-      const TITLES_P = {
+      const FIRST_NAMES = ['Deniz', 'Ece', 'Mert', 'Selin', 'Kerem', 'Zeynep', 'Bora', 'Elif', 'Arda', 'Cansu', 'Emre', 'Defne', 'Ozan', 'Kaan', 'İrem'];
+      const LAST_NAMES = ['Yılmaz', 'Kaya', 'Demir', 'Çelik', 'Aydın', 'Arslan', 'Koç', 'Şahin', 'Güneş', 'Polat', 'Aksoy'];
+      const SHIRTS = ['#e05263', '#3b82f6', '#22a06b', '#8b5cf6', '#ea7317', '#0ea5a4', '#d99b26'];
+      const HAIRS = ['#2b231d', '#5c3a21', '#9c622b', '#1f2937', '#8c3318', '#4c1d95'];
+      const SKINS = ['#f6cba6', '#eab68c', '#f8d7bc', '#d99c72'];
+
+      const TITLE_P = {
         ofis: ['Mesai', 'Plaza', 'Ofis', 'Girişim'],
         sehir: ['Metro', 'Cadde', 'Kent', 'Vapur'],
         bilimkurgu: ['Yörünge', 'Nova', 'Sinyal', 'Ufuk'],
         dedektif: ['Dosya', 'İpucu', 'Gölge', 'Vaka'],
         mutfak: ['Fırın', 'Kahve', 'Tezgah', 'Bistro'],
+        fantastik: ['Kule', 'Kadim', 'Büyü', 'Ejder'],
         tarih: ['Kervan', 'Liman', 'Rota', 'Lonca']
       };
-
-      const TITLES_S = {
+      const TITLE_S = {
         aksiyon: ['Hücumu', 'Koşusu', 'Dalgası'],
         simulasyon: ['Masası', 'Yönetimi', 'Kurucusu'],
         rpg: ['Yolculuğu', 'Öyküsü', 'Efsanesi'],
         bulmaca: ['Mantığı', 'Kodu', 'Düğümü'],
-        strateji: ['Planı', 'Hamlesi', 'Ağı']
+        strateji: ['Planı', 'Hamlesi', 'Ağı'],
+        macera: ['İzinde', 'Günlüğü', 'Sırrı']
       };
 
-      const CRITICS = ['Piksel Dergi', 'OyunBülteni', 'StüdyoRadar'];
+      const CRITICS = ['OyunDergi', 'PikselPosta', 'KonsolRadar'];
 
-      // --- STATE ---
+      // ============================================================
+      // STATE & RUNTIME
+      // ============================================================
       let state = null;
-      let activeSheet = null; // 'project' | 'team' | 'office' | 'games' | null
-      let isPlaying = false;
-      let speedMode = 1;
-      let tickTimer = null;
-      let draft = { scale: 'mini', genre: 'simulasyon', theme: 'ofis' };
+      let activeSheet = null;
+      let paused = false;
+      let speed = 1; // 1x, 2x, 3x
       let soundOn = true;
       let audioCtx = null;
+      let dayProgress = 0; // 0..1 continuous real-time day fill
+      let lastFrameTime = performance.now();
+      let saveAccum = 0;
 
-      // Visual floating bubbles & effects on canvas
-      const floaters = [];
-      let animTick = 0;
+      let draft = { platform: 'pc', genre: 'simulasyon', theme: 'ofis', scale: 'mini', focus: 'balanced' };
+      let currentViewingRequest = null;
 
-      // --- SOUND ENGINE (Web Audio API 8-bit) ---
-      function playTone(freq, dur, type, vol, slideTo) {
+      // Transient visual entities (actors on isometric grid)
+      let actors = []; // { uid, isFounder, slotIdx, gx, gy, tx, ty, state, stateTimer, walkPhase, blinkTimer, speech, speechTimer }
+      let cat = { gx: 4.5, gy: 5.5, tx: 4.5, ty: 5.5, state: 'sit', timer: 3, phase: 0 };
+      let floaters = []; // { gx, gy, gz, text, color, life, maxLife }
+      let dustMotes = Array.from({ length: 14 }, () => ({
+        x: Math.random(), y: Math.random(), r: 1 + Math.random() * 1.5, s: 0.15 + Math.random() * 0.25
+      }));
+
+      // Isometric layout anchors on 8x8 room grid (0..7.5)
+      // 6 Desk positions (facing upper-left wall / monitor)
+      const DESK_SLOTS = [
+        { gx: 1.7, gy: 1.8, seatX: 1.7, seatY: 2.45 },
+        { gx: 3.7, gy: 1.8, seatX: 3.7, seatY: 2.45 },
+        { gx: 5.7, gy: 1.8, seatX: 5.7, seatY: 2.45 },
+        { gx: 1.7, gy: 4.3, seatX: 1.7, seatY: 4.95 },
+        { gx: 3.7, gy: 4.3, seatX: 3.7, seatY: 4.95 },
+        { gx: 5.7, gy: 4.3, seatX: 5.7, seatY: 4.95 }
+      ];
+
+      const POI = {
+        coffee: { gx: 6.7, gy: 0.9 },
+        sofa:   { gx: 2.2, gy: 6.7 },
+        arcade: { gx: 6.6, gy: 6.2 },
+        board:  { gx: 4.0, gy: 0.85 }
+      };
+
+      // ============================================================
+      // SOUND SYNTH (COZY RETRO TONES)
+      // ============================================================
+      function tone(f, d, type, v, endF) {
         if (!soundOn) return;
         try {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           if (!audioCtx) audioCtx = new AC();
           if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type || 'square';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
-          }
-          gain.gain.setValueAtTime(vol || 0.04, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + dur);
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = type || 'triangle';
+          o.frequency.setValueAtTime(f, audioCtx.currentTime);
+          if (endF) o.frequency.exponentialRampToValueAtTime(endF, audioCtx.currentTime + d);
+          g.gain.setValueAtTime(v || 0.04, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime + d);
         } catch (e) {}
       }
 
       const sfx = {
-        click: () => playTone(520, 0.05, 'square', 0.03, 680),
-        tap: () => playTone(640, 0.06, 'triangle', 0.05, 920),
-        coin: () => {
-          playTone(880, 0.07, 'square', 0.035);
-          setTimeout(() => playTone(1320, 0.11, 'square', 0.035), 65);
-        },
-        bug: () => playTone(220, 0.12, 'sawtooth', 0.035, 130),
-        fanfare: () => {
-          [523, 659, 784, 1046].forEach((f, i) => {
-            setTimeout(() => playTone(f, 0.13, 'square', 0.04), i * 85);
-          });
-        },
-        bad: () => {
-          playTone(300, 0.12, 'sawtooth', 0.04, 180);
-        }
+        click: () => tone(560, 0.045, 'triangle', 0.035, 700),
+        coin: () => { tone(880, 0.06, 'sine', 0.04); setTimeout(() => tone(1174, 0.1, 'sine', 0.04), 60); },
+        req: () => { tone(520, 0.08, 'triangle', 0.045); setTimeout(() => tone(680, 0.1, 'triangle', 0.045), 80); },
+        bug: () => tone(240, 0.11, 'sawtooth', 0.025, 140),
+        fanfare: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.13, 'triangle', 0.045), i * 85)),
+        bad: () => tone(260, 0.15, 'sawtooth', 0.035, 150)
       };
 
-      // --- HELPERS ---
+      // ============================================================
+      // STATE HELPERS
+      // ============================================================
       function makeCandidate() {
         const r = ROLES[Math.floor(Math.random() * ROLES.length)];
-        const fn = NAMES_F[Math.floor(Math.random() * NAMES_F.length)];
-        const ln = NAMES_L[Math.floor(Math.random() * NAMES_L.length)];
-        const v = (Math.random() * 0.2) - 0.1;
+        const fn = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+        const ln = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+        const v = (Math.random() * 0.18) - 0.09;
         return {
-          uid: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          uid: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name: fn + ' ' + ln,
           role: r.role,
           hire: Math.round((r.hire * (1 + v)) / 100) * 100,
           sal: Math.round((r.sal * (1 + v)) / 50) * 50,
           d: r.d, c: r.c, p: r.p,
+          level: 1, xp: 0,
+          energy: 95, morale: 85,
+          leaveDays: 0,
           shirt: SHIRTS[Math.floor(Math.random() * SHIRTS.length)],
-          hair: HAIRS[Math.floor(Math.random() * HAIRS.length)]
+          hair: HAIRS[Math.floor(Math.random() * HAIRS.length)],
+          skin: SKINS[Math.floor(Math.random() * SKINS.length)],
+          glasses: Math.random() < 0.35
         };
       }
 
       function createInitialState() {
+        const initDemand = generateMarketDemand(1, ['pc', 'mobil', 'nintek', 'playbox']);
         return {
           studioName: 'Pencere Stüdyo',
           day: 1,
-          cash: 25000,
-          fans: 60,
+          cash: 30000,
+          fans: 80,
           officeLv: 0,
           equipment: [],
+          unlockedPlatforms: ['pc'],
+          announcedPlatforms: ['pc', 'mobil', 'nintek', 'playbox'],
           staff: [],
+          founder: {
+            uid: 'founder', name: 'Kurucu (Sen)', role: 'Stüdyo Şefi',
+            d: 7, c: 7, p: 6, level: 1, xp: 0, energy: 100, morale: 92,
+            shirt: '#2f6fed', hair: '#24211e', skin: '#f6cba6', glasses: false
+          },
           candidates: [makeCandidate(), makeCandidate(), makeCandidate(), makeCandidate()],
-          trendGenre: GENRES[Math.floor(Math.random() * GENRES.length)].id,
-          trendDays: 28,
+          market: initDemand,
+          news: [
+            { day: 1, tag: 'PİYASA', text: initDemand.headline, unread: false },
+            { day: 1, tag: 'STÜDYO', text: 'Pencere Stüdyo kuruldu! PC lisansı ücretsiz, konsol lisansları Piyasa sekmesinde.', unread: false }
+          ],
+          unreadNews: false,
           project: null,
+          contract: null,
           pendingLaunch: null,
+          pendingRequest: null,
+          nextRequestDay: 9,
           games: [],
-          lastMsg: 'Pencere Stüdyo açıldı! Proje sekmesinden ilk oyununu başlat.',
           bankrupt: false,
           nextId: 1
+        };
+      }
+
+      function generateMarketDemand(day, availablePlatIds) {
+        const activePlats = PLATFORMS.filter(p => availablePlatIds.includes(p.id) && day < p.retireDay);
+        const hotPlat = activePlats[Math.floor(Math.random() * activePlats.length)] || PLATFORMS[0];
+        const hotGenre = hotPlat.favGenres[Math.floor(Math.random() * hotPlat.favGenres.length)];
+        const hotTheme = THEMES[Math.floor(Math.random() * THEMES.length)].id;
+
+        const gName = getGenre(hotGenre).name;
+        const tName = getTheme(hotTheme).name;
+
+        const templates = [
+          hotPlat.name + ' oyuncuları ' + gName + ' oyunlarına akın ediyor! ' + tName + ' teması çok popüler.',
+          'Anket sonuçları açıklandı: Halk ' + hotPlat.short + ' tarafında ' + gName + ' ve ' + tName + ' istiyor!',
+          'Yayıncılar ' + hotPlat.short + ' için ' + gName + ' oyunlarının rekor kırdığını duyurdu.'
+        ];
+
+        return {
+          hotPlatform: hotPlat.id,
+          hotGenre: hotGenre,
+          hotTheme: hotTheme,
+          daysLeft: 24 + Math.floor(Math.random() * 10),
+          headline: templates[Math.floor(Math.random() * templates.length)]
         };
       }
 
@@ -928,7 +1128,7 @@
           const raw = localStorage.getItem(SAVE_KEY);
           if (raw) {
             const p = JSON.parse(raw);
-            if (p && typeof p.cash === 'number' && typeof p.day === 'number') return p;
+            if (p && typeof p.cash === 'number' && p.market && p.founder) return p;
           }
         } catch (e) {}
         return createInitialState();
@@ -939,114 +1139,471 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
       function getOffice() { return OFFICES[state.officeLv] || OFFICES[0]; }
+      function getPlat(id) { return PLATFORMS.find(p => p.id === id) || PLATFORMS[0]; }
       function getGenre(id) { return GENRES.find(g => g.id === id) || GENRES[0]; }
       function getTheme(id) { return THEMES.find(t => t.id === id) || THEMES[0]; }
       function getScale(id) { return SCALES.find(s => s.id === id) || SCALES[0]; }
-      function getWeeklyExpense() { return getOffice().rent + state.staff.reduce((s, x) => s + x.sal, 0); }
+      function getFocus(id) { return FOCUSES.find(f => f.id === id) || FOCUSES[0]; }
+      function getWeeklyExpense() { return getOffice().rent + state.staff.reduce((s, w) => s + w.sal, 0); }
       function getDailyRev() { return state.games.reduce((s, g) => s + (g.active ? g.lastRev : 0), 0); }
-
-      function getOutput() {
-        let d = 6, c = 6, p = 5, spd = 1, bugRed = 0, score = 0;
-        state.staff.forEach(s => { d += s.d; c += s.c; p += s.p; });
-        state.equipment.forEach(id => {
-          const eq = EQUIPMENT.find(e => e.id === id);
-          if (eq) { d += eq.d; c += eq.c; p += eq.p; spd += eq.speed; bugRed += eq.bugRed; score += eq.score; }
-        });
-        return {
-          d: Math.round(d * spd * 10) / 10,
-          c: Math.round(c * spd * 10) / 10,
-          p: Math.round(p * spd * 10) / 10,
-          bugRed: Math.min(0.65, bugRed),
-          score
-        };
-      }
+      function scoreCls(sc) { return sc >= 8 ? 's-hi' : (sc >= 6.5 ? 's-mid' : (sc >= 5 ? 's-lo' : 's-bad')); }
 
       function randTitle(g, t) {
-        const p = TITLES_P[t] || ['Yeni'];
-        const s = TITLES_S[g] || ['Oyunu'];
+        const p = TITLE_P[t] || ['Yeni'];
+        const s = TITLE_S[g] || ['Oyunu'];
         return p[Math.floor(Math.random() * p.length)] + ' ' + s[Math.floor(Math.random() * s.length)];
       }
 
-      function scoreCls(sc) {
-        if (sc >= 8) return 's-hi';
-        if (sc >= 6.5) return 's-mid';
-        if (sc >= 5) return 's-lo';
-        return 's-bad';
+      function pushNews(tag, text) {
+        state.news.unshift({ day: state.day, tag, text });
+        if (state.news.length > 20) state.news.length = 20;
+        if (activeSheet !== 'market') state.unreadNews = true;
       }
 
-      function spawnFloater(x, y, text, color) {
-        floaters.push({ x, y, text, color: color || '#1e293b', life: 52, maxLife: 52 });
+      function getAllWorkers() {
+        return [state.founder, ...state.staff];
+      }
+
+      function getStudioOutput() {
+        let d = 0, c = 0, p = 0, spd = 1, bugRed = 0, score = 0, energySave = 0;
+
+        getAllWorkers().forEach(w => {
+          if (w.leaveDays > 0) return;
+          const actor = actors.find(a => a.uid === w.uid);
+          const resting = actor && actor.state !== 'work';
+          const moraleMult = 0.72 + (w.morale / 100) * 0.45; // 0.72 .. 1.17
+          const energyMult = w.energy < 20 ? 0.55 : 1.0;
+          const workMult = resting ? 0.25 : 1.0;
+          const lvlMult = 1 + (w.level - 1) * 0.14;
+          const mult = moraleMult * energyMult * workMult * lvlMult;
+          d += w.d * mult;
+          c += w.c * mult;
+          p += w.p * mult;
+        });
+
+        state.equipment.forEach(id => {
+          const eq = EQUIPMENT.find(e => e.id === id);
+          if (eq) {
+            d += eq.d; c += eq.c; p += eq.p;
+            spd += eq.speed; bugRed += eq.bugRed; score += eq.score; energySave += eq.energySave;
+          }
+        });
+
+        return {
+          d: Math.max(2, Math.round(d * spd * 10) / 10),
+          c: Math.max(2, Math.round(c * spd * 10) / 10),
+          p: Math.max(2, Math.round(p * spd * 10) / 10),
+          bugRed: Math.min(0.70, bugRed),
+          score,
+          energySave: Math.min(0.45, energySave)
+        };
+      }
+
+      function spawnFloater(gx, gy, gz, text, color) {
+        floaters.push({ gx, gy, gz, text, color: color || '#24211e', life: 1.5, maxLife: 1.5 });
         if (floaters.length > 18) floaters.shift();
       }
 
-      // Desk coordinates on 240x240 logical pixel canvas
-      // 6 desk slots: 2 rows of 3
-      const DESK_SLOTS = [
-        { x: 34, y: 102 },
-        { x: 102, y: 102 },
-        { x: 170, y: 102 },
-        { x: 34, y: 162 },
-        { x: 102, y: 162 },
-        { x: 170, y: 162 }
-      ];
+      // ============================================================
+      // LIVING OFFICE ACTORS (WALKING, BREAKS, MOODS)
+      // ============================================================
+      function syncActors() {
+        const workers = getAllWorkers();
+        const existingMap = new Map(actors.map(a => [a.uid, a]));
+        const next = [];
 
-      function spawnTeamBubbles(phase, gotBug, dailySales) {
-        const count = 1 + state.staff.length;
-        const idx = Math.floor(Math.random() * Math.min(count, DESK_SLOTS.length));
-        const slot = DESK_SLOTS[idx];
+        workers.forEach((w, idx) => {
+          if (idx >= DESK_SLOTS.length) return;
+          const slot = DESK_SLOTS[idx];
+          const prev = existingMap.get(w.uid);
+          if (prev) {
+            prev.slotIdx = idx;
+            next.push(prev);
+          } else {
+            next.push({
+              uid: w.uid,
+              slotIdx: idx,
+              gx: slot.seatX,
+              gy: slot.seatY,
+              tx: slot.seatX,
+              ty: slot.seatY,
+              state: 'work', // 'work' | 'to_coffee' | 'coffee' | 'to_sofa' | 'sofa' | 'to_arcade' | 'arcade' | 'to_desk'
+              stateTimer: 4 + Math.random() * 6,
+              walkPhase: Math.random() * 6,
+              blinkTimer: 2 + Math.random() * 4,
+              speech: '',
+              speechTimer: 0
+            });
+          }
+        });
+        actors = next;
+      }
 
-        if (gotBug) {
-          spawnFloater(slot.x + 18, slot.y - 10, 'Hata!', '#dc2626');
-          sfx.bug();
-        } else if (phase === 'design') {
-          spawnFloater(slot.x + 18, slot.y - 10, '+Tasarım', '#7c3aed');
-        } else if (phase === 'code') {
-          spawnFloater(slot.x + 18, slot.y - 10, '+Kod', '#2563eb');
-        } else if (phase === 'polish') {
-          spawnFloater(slot.x + 18, slot.y - 10, '+Cila', '#16a34a');
-        }
+      function updateActors(dt) {
+        const workers = getAllWorkers();
+        const hasSofa = state.equipment.includes('sofa');
+        const hasArcade = state.equipment.includes('arcade');
+        const hasEspresso = state.equipment.includes('espresso');
+        const out = getStudioOutput();
+        const isWorking = !!(state.project || state.contract);
 
-        if (dailySales > 0) {
-          spawnFloater(120 + (Math.random() * 44 - 22), 76, '+' + fmt(dailySales), '#15803d');
+        actors.forEach(a => {
+          const w = workers.find(x => x.uid === a.uid);
+          if (!w) return;
+          const slot = DESK_SLOTS[a.slotIdx] || DESK_SLOTS[0];
+
+          if (w.leaveDays > 0) {
+            a.hidden = true;
+            return;
+          }
+          a.hidden = false;
+
+          a.blinkTimer -= dt;
+          if (a.blinkTimer < -0.14) a.blinkTimer = 2.4 + Math.random() * 3.5;
+
+          if (a.speechTimer > 0) a.speechTimer -= dt;
+
+          // Movement toward target
+          const dx = a.tx - a.gx;
+          const dy = a.ty - a.gy;
+          const dist = Math.hypot(dx, dy);
+          const walkSpeed = 1.65 * (paused ? 0.5 : Math.min(2, speed));
+
+          if (dist > 0.06) {
+            const step = Math.min(dist, walkSpeed * dt);
+            a.gx += (dx / dist) * step;
+            a.gy += (dy / dist) * step;
+            a.walkPhase += dt * 10;
+            a.facing = dx >= 0 ? 1 : -1;
+            return;
+          } else {
+            a.gx = a.tx;
+            a.gy = a.ty;
+          }
+
+          if (paused) return;
+
+          // State transitions when arrived
+          if (a.state === 'to_coffee') {
+            a.state = 'coffee';
+            a.stateTimer = hasEspresso ? 2.4 : 3.5;
+            a.speech = '☕ Kahve molası';
+            a.speechTimer = 2.2;
+          } else if (a.state === 'to_sofa') {
+            a.state = 'sofa';
+            a.stateTimer = 3.8;
+            a.speech = '🛋️ Biraz nefes...';
+            a.speechTimer = 2.2;
+          } else if (a.state === 'to_arcade') {
+            a.state = 'arcade';
+            a.stateTimer = 3.5;
+            a.speech = '🕹️ Kısa bir el!';
+            a.speechTimer = 2.2;
+          } else if (a.state === 'to_desk') {
+            a.state = 'work';
+            a.stateTimer = 6 + Math.random() * 6;
+          } else if (a.state === 'coffee' || a.state === 'sofa' || a.state === 'arcade') {
+            // Recover energy & morale
+            const eGain = (a.state === 'coffee' ? (hasEspresso ? 24 : 15) : 14) * dt * speed;
+            const mGain = (a.state === 'arcade' ? 12 : (a.state === 'sofa' ? 10 : 5)) * dt * speed;
+            w.energy = Math.min(100, w.energy + eGain);
+            w.morale = Math.min(100, w.morale + mGain);
+            a.stateTimer -= dt * speed;
+            if (a.stateTimer <= 0 || w.energy >= 96) {
+              a.state = 'to_desk';
+              a.tx = slot.seatX;
+              a.ty = slot.seatY;
+            }
+          } else if (a.state === 'work') {
+            // Working at desk
+            if (isWorking) {
+              w.energy = Math.max(8, w.energy - (2.4 * (1 - out.energySave)) * dt * speed);
+              a.walkPhase += dt * 7; // typing cycle
+            } else {
+              w.energy = Math.min(100, w.energy + 3 * dt * speed);
+            }
+
+            a.stateTimer -= dt * speed;
+            const needsBreak = w.energy < 34 || (!isWorking && a.stateTimer <= 0 && Math.random() < 0.45);
+            if (needsBreak && a.stateTimer <= 1.5) {
+              // Pick a destination in the office!
+              const roll = Math.random();
+              if (hasArcade && w.morale < 75 && roll < 0.4) {
+                a.state = 'to_arcade';
+                a.tx = POI.arcade.gx - 0.55;
+                a.ty = POI.arcade.gy + (Math.random() * 0.4 - 0.2);
+              } else if (hasSofa && roll < 0.65) {
+                a.state = 'to_sofa';
+                a.tx = POI.sofa.gx + (Math.random() * 0.9 - 0.45);
+                a.ty = POI.sofa.gy - 0.15;
+              } else {
+                a.state = 'to_coffee';
+                a.tx = POI.coffee.gx - 0.55;
+                a.ty = POI.coffee.gy + 0.45 + (Math.random() * 0.3);
+              }
+            }
+          }
+        });
+
+        // Update Office Cat ("Pati")
+        cat.phase += dt * 4;
+        const cdx = cat.tx - cat.gx;
+        const cdy = cat.ty - cat.gy;
+        const cdist = Math.hypot(cdx, cdy);
+        if (cdist > 0.05) {
+          const step = Math.min(cdist, 0.75 * dt);
+          cat.gx += (cdx / cdist) * step;
+          cat.gy += (cdy / cdist) * step;
+          cat.state = 'walk';
+        } else {
+          cat.state = 'sit';
+          cat.timer -= dt;
+          if (cat.timer <= 0) {
+            cat.tx = 1.2 + Math.random() * 5.2;
+            cat.ty = 3.0 + Math.random() * 3.4;
+            cat.timer = 4 + Math.random() * 5;
+          }
         }
       }
 
-      // --- SIMULATION ---
-      function advanceDay() {
-        if (state.bankrupt || state.pendingLaunch) {
-          stopPlay();
+      // ============================================================
+      // WORKER REQUESTS (LIFE & DEPTH)
+      // ============================================================
+      function maybeSpawnWorkerRequest() {
+        if (state.pendingRequest || state.day < state.nextRequestDay) return;
+
+        // Build contextual request from staff or founder's team
+        const pool = [];
+        const activeStaff = state.staff.filter(w => w.leaveDays <= 0);
+
+        if (activeStaff.length > 0) {
+          const w = activeStaff[Math.floor(Math.random() * activeStaff.length)];
+
+          // 1. Salary raise
+          const raiseAmt = Math.max(200, Math.round((w.sal * 0.18) / 50) * 50);
+          pool.push({
+            workerUid: w.uid,
+            workerName: w.name,
+            workerRole: w.role,
+            kind: 'raise',
+            title: '💰 Maaş Zammı Talebi',
+            text: `“Patron, son projelerde çok emek verdim. Haftalık maaşıma +${fmt(raiseAmt)} zam yapabilir miyiz?”`,
+            yesLabel: `Onayla (+${fmt(raiseAmt)}/hft)`,
+            noLabel: 'Şu an bütçe sıkışık',
+            yesMeta: '+20 Moral, kalıcı +1 Yetenek',
+            noMeta: '-18 Moral',
+            raiseAmt
+          });
+
+          // 2. Training course
+          const courseCost = 2800;
+          pool.push({
+            workerUid: w.uid,
+            workerName: w.name,
+            workerRole: w.role,
+            kind: 'train',
+            title: '🎓 Uzmanlık Kursu',
+            text: `“Yeni oyun motoru ve tasarım teknikleri için harika bir kurs var. Stüdyo karşılarsa çok hızlanırım!”`,
+            yesLabel: `Gönder (${fmt(courseCost)})`,
+            noLabel: 'Sonra bakalım',
+            yesMeta: 'Seviye +1, tüm yetenekler +2',
+            noMeta: '-6 Moral',
+            cost: courseCost
+          });
+
+          // 3. Rest / Day off if tired
+          if (w.energy < 65 || w.morale < 75) {
+            pool.push({
+              workerUid: w.uid,
+              workerName: w.name,
+              workerRole: w.role,
+              kind: 'leave',
+              title: '🌿 Kısa İzin İsteği',
+              text: `“Biraz yoruldum patron, 3 gün kafamı dinleyip tam enerjiyle dönsem olur mu?”`,
+              yesLabel: '3 Gün İzin Ver',
+              noLabel: 'Şimdi sana ihtiyacımız var',
+              yesMeta: 'Enerji %100, Moral +22',
+              noMeta: '-15 Moral'
+            });
+          }
+
+          // 4. Equipment wish
+          const missingEq = EQUIPMENT.filter(eq => !state.equipment.includes(eq.id) && eq.price <= Math.max(12000, state.cash * 1.1));
+          if (missingEq.length > 0) {
+            const eq = missingEq[0];
+            pool.push({
+              workerUid: w.uid,
+              workerName: w.name,
+              workerRole: w.role,
+              kind: 'equip',
+              title: '🪑 Ofis İsteği: ' + eq.name,
+              text: `“Ekipçe konuşuyorduk; ofise ${eq.name} alsak çalışma keyfimiz ve hızımız uçar!”`,
+              yesLabel: `Hemen Al (${fmt(eq.price)})`,
+              noLabel: 'Biraz daha biriktirelim',
+              yesMeta: 'Ekipman kurulur + Tüm ekibe +12 Moral',
+              noMeta: '-5 Moral',
+              eqId: eq.id,
+              cost: eq.price
+            });
+          }
+        }
+
+        // 5. Project creative decision (even solo!)
+        if (state.project && state.project.phase !== 'design') {
+          const w = activeStaff.length ? activeStaff[0] : state.founder;
+          pool.push({
+            workerUid: w.uid,
+            workerName: w.name,
+            workerRole: w.role,
+            kind: 'feature',
+            title: '✨ Gizli Bölüm Fikri',
+            text: `“Oyuna sürpriz bir yan mekanik ve ek diyaloglar ekleyelim mi? Biraz bütçe harcar ama incelemelerde fark yaratır!”`,
+            yesLabel: 'Ekle (1.800 ₺)',
+            noLabel: 'Plana sadık kal',
+            yesMeta: 'Proje kalitesi +18, +10 Moral',
+            noMeta: 'Maliyet yok',
+            cost: 1800
+          });
+        }
+
+        if (pool.length === 0) {
+          state.nextRequestDay = state.day + 6;
           return;
         }
 
-        state.day += 1;
+        state.pendingRequest = pool[Math.floor(Math.random() * pool.length)];
+        state.nextRequestDay = state.day + 11 + Math.floor(Math.random() * 8);
+        sfx.req();
+        renderHUD();
+        renderStageTop();
+      }
 
-        // Trend timer
-        state.trendDays -= 1;
-        if (state.trendDays <= 0) {
-          const others = GENRES.filter(g => g.id !== state.trendGenre);
-          state.trendGenre = others[Math.floor(Math.random() * others.length)].id;
-          state.trendDays = 28;
-          state.lastMsg = '🔥 Yeni trend: ' + getGenre(state.trendGenre).name + ' (+%25 ilgi)!';
+      function resolveRequest(accepted) {
+        const req = state.pendingRequest;
+        if (!req) return;
+        const w = getAllWorkers().find(x => x.uid === req.workerUid);
+
+        if (accepted) {
+          if (req.cost && state.cash - req.cost <= BANKRUPT_LIMIT) {
+            sfx.bad();
+            return;
+          }
+          if (req.cost) state.cash -= req.cost;
+
+          if (req.kind === 'raise' && w) {
+            w.sal += req.raiseAmt;
+            w.morale = Math.min(100, w.morale + 20);
+            w.d += 1; w.c += 1; w.p += 1;
+            pushNews('EKİP', w.name + ' zammına çok sevindi, performansı yükseldi!');
+          } else if (req.kind === 'train' && w) {
+            w.level += 1;
+            w.d += 2; w.c += 2; w.p += 2;
+            w.morale = Math.min(100, w.morale + 14);
+            pushNews('EKİP', w.name + ' kursu tamamladı ve Seviye ' + w.level + ' oldu!');
+          } else if (req.kind === 'leave' && w) {
+            w.leaveDays = 3;
+            w.energy = 100;
+            w.morale = Math.min(100, w.morale + 22);
+            pushNews('EKİP', w.name + ' 3 günlük dinlenme iznine çıktı.');
+          } else if (req.kind === 'equip') {
+            if (!state.equipment.includes(req.eqId)) state.equipment.push(req.eqId);
+            getAllWorkers().forEach(x => x.morale = Math.min(100, x.morale + 12));
+            pushNews('OFİS', 'Ekibin isteğiyle yeni ekipman kuruldu, herkesin morali tavan!');
+          } else if (req.kind === 'feature' && state.project) {
+            state.project.qual.d += 8;
+            state.project.qual.c += 6;
+            state.project.qual.p += 6;
+            getAllWorkers().forEach(x => x.morale = Math.min(100, x.morale + 8));
+            pushNews('PROJE', 'Projeye eklenen sürpriz mekanik ekibi heyecanlandırdı!');
+          }
+          sfx.coin();
+          if (w) {
+            const actor = actors.find(a => a.uid === w.uid);
+            if (actor) { actor.speech = '🙌 Harikasın patron!'; actor.speechTimer = 3; }
+          }
+        } else {
+          if (w) {
+            const drop = req.kind === 'raise' ? 18 : (req.kind === 'leave' ? 15 : 6);
+            w.morale = Math.max(15, w.morale - drop);
+            const actor = actors.find(a => a.uid === w.uid);
+            if (actor) { actor.speech = '😕 Peki patron...'; actor.speechTimer = 3; }
+          }
+          sfx.click();
         }
 
-        // Refresh candidates weekly
+        state.pendingRequest = null;
+        document.getElementById('eventSheet').classList.remove('open');
+        saveState();
+        renderHUD();
+        renderStageTop();
+        if (activeSheet) renderSheet();
+      }
+
+      // ============================================================
+      // DAILY SIMULATION TICK
+      // ============================================================
+      function processDay() {
+        if (state.bankrupt || state.pendingLaunch) return;
+
+        state.day += 1;
+
+        // 1. Check new console launches!
+        PLATFORMS.forEach(p => {
+          if (state.day >= p.unlockDay && !state.announcedPlatforms.includes(p.id)) {
+            state.announcedPlatforms.push(p.id);
+            pushNews('KONSOL', '🔥 YENİ KONSOL ÇIKTI: ' + p.name + ' satışa sunuldu! Piyasa sekmesinden lisans alabilirsin.');
+            sfx.fanfare();
+          }
+        });
+
+        // 2. Market demand rotation & random market events
+        state.market.daysLeft -= 1;
+        if (state.market.daysLeft <= 0) {
+          state.market = generateMarketDemand(state.day, state.announcedPlatforms);
+          pushNews('PİYASA', state.market.headline);
+        } else if (state.day % 18 === 0) {
+          // Occasional fun market news / streamer boost
+          const activeGames = state.games.filter(g => g.active);
+          if (activeGames.length > 0 && Math.random() < 0.55) {
+            const g = activeGames[Math.floor(Math.random() * activeGames.length)];
+            const bonus = Math.round(g.baseRev * 1.4);
+            state.cash += bonus;
+            g.totalRev += bonus;
+            pushNews('VİRAL', '🎥 Ünlü bir yayıncı "' + g.title + '" oynadı! Ekstra +' + fmt(bonus) + ' satış geldi.');
+            spawnFloater(3.8, 3.2, 1.8, '+' + fmt(bonus) + ' VİRAL!', '#1f9d55');
+            sfx.coin();
+          }
+        }
+
+        // 3. Weekly candidate refresh & staff leave countdown
         if (state.day % 7 === 1) {
           state.candidates = [makeCandidate(), makeCandidate(), makeCandidate(), makeCandidate()];
         }
+        state.staff.forEach(w => {
+          if (w.leaveDays > 0) {
+            w.leaveDays -= 1;
+            if (w.leaveDays === 0) {
+              pushNews('EKİP', w.name + ' izinden tam enerjiyle döndü!');
+            }
+          }
+        });
 
-        // Active sales long-tail
+        // 4. Active game sales (long-tail decay)
         let dailySales = 0;
         state.games.forEach(g => {
           if (!g.active) return;
           g.days += 1;
           const d = g.days;
-          let curve = d <= 3 ? (0.85 + d * 0.08) : (d <= 14 ? Math.pow(0.89, d - 3) : Math.pow(0.89, 11) * Math.pow(0.935, d - 14));
-          const trendMult = g.genre === state.trendGenre ? 1.15 : 1.0;
-          const rev = Math.round(g.baseRev * curve * trendMult * (0.92 + Math.random() * 0.16));
-          if (rev < 35 || d >= 55) {
+          let curve = d <= 3 ? (0.88 + d * 0.08) : (d <= 15 ? Math.pow(0.895, d - 3) : Math.pow(0.895, 12) * Math.pow(0.94, d - 15));
+          let marketMult = 1.0;
+          if (g.platform === state.market.hotPlatform) marketMult += 0.18;
+          if (g.genre === state.market.hotGenre) marketMult += 0.15;
+          const rev = Math.round(g.baseRev * curve * marketMult * (0.93 + Math.random() * 0.14));
+
+          if (rev < 40 || d >= 56) {
             g.lastRev = 0;
             g.active = false;
-            state.lastMsg = '"' + g.title + '" satıştan çekildi (Toplam ' + fmt(g.totalRev) + ').';
+            pushNews('SATIŞ', '"' + g.title + '" aktif listelerden çıktı (Toplam: ' + fmt(g.totalRev) + ').');
           } else {
             g.lastRev = rev;
             g.totalRev += rev;
@@ -1056,78 +1613,114 @@
 
         if (dailySales > 0) {
           state.cash += dailySales;
-          if (!isPlaying) sfx.coin();
+          if (state.day % 2 === 0) {
+            spawnFloater(4.0 + (Math.random() - 0.5), 2.5, 1.5, '+' + fmt(dailySales), '#1f9d55');
+          }
         }
 
-        // Active project progress
-        let gotBug = false;
-        let currentPhase = null;
+        // 5. Freelance contract progress
+        if (state.contract) {
+          state.contract.daysLeft -= 1;
+          const a = actors[Math.floor(Math.random() * actors.length)];
+          if (a && !a.hidden) spawnFloater(a.gx, a.gy, 1.5, 'Sözleşme ✓', '#d97706');
+          if (state.contract.daysLeft <= 0) {
+            const pay = state.contract.pay;
+            state.cash += pay;
+            pushNews('İŞ', 'Sözleşme tamamlandı: "' + state.contract.name + '" (+' + fmt(pay) + ').');
+            spawnFloater(3.8, 3.2, 1.8, '+' + fmt(pay), '#1f9d55');
+            sfx.coin();
+            state.contract = null;
+          }
+        }
+
+        // 6. Active game project progress
         if (state.project) {
           const p = state.project;
-          const out = getOutput();
+          const out = getStudioOutput();
           const sc = getScale(p.scale);
           p.days += 1;
-          currentPhase = p.phase;
+
+          // Pick a working actor for visual popup
+          const workingActors = actors.filter(a => !a.hidden && a.state === 'work');
+          const popActor = workingActors[Math.floor(Math.random() * workingActors.length)] || actors[0];
 
           if (p.phase === 'design') {
-            const gain = out.d * (0.9 + Math.random() * 0.25);
+            const fMult = p.focus === 'art' ? 1.2 : 1.0;
+            const gain = out.d * (0.92 + Math.random() * 0.2);
             p.prog.d = Math.min(p.req.d, p.prog.d + gain);
-            p.qual.d += gain * (0.88 + Math.random() * 0.3);
+            p.qual.d += gain * fMult * (0.9 + Math.random() * 0.25);
+            if (popActor) spawnFloater(popActor.gx, popActor.gy, 1.5, '+Tasarım', '#7c3aed');
             if (p.prog.d >= p.req.d) {
               p.phase = 'code';
-              state.lastMsg = '💻 Tasarım bitti, kodlamaya geçildi!';
-              sfx.click();
+              pushNews('PROJE', 'Tasarım bitti, kodlama aşamasına geçildi!');
             }
           } else if (p.phase === 'code') {
-            const gain = out.c * (0.9 + Math.random() * 0.25);
+            const fMult = p.focus === 'gameplay' ? 1.2 : 1.0;
+            const gain = out.c * (0.92 + Math.random() * 0.2);
             p.prog.c = Math.min(p.req.c, p.prog.c + gain);
-            p.qual.c += gain * (0.88 + Math.random() * 0.3);
-            if (Math.random() < sc.bugRate * (1 - out.bugRed)) {
+            p.qual.c += gain * fMult * (0.9 + Math.random() * 0.25);
+
+            const bugMult = p.focus === 'polish' ? 0.5 : 1.0;
+            if (Math.random() < sc.bugRate * bugMult * (1 - out.bugRed)) {
               p.bugs += 1;
-              gotBug = true;
+              if (popActor) spawnFloater(popActor.gx, popActor.gy, 1.6, '🐞 Hata!', '#d63b3b');
+              sfx.bug();
+            } else if (popActor) {
+              spawnFloater(popActor.gx, popActor.gy, 1.5, '+Kod', '#2f6fed');
             }
+
             if (p.prog.c >= p.req.c) {
               p.phase = 'polish';
-              state.lastMsg = '✨ Kodlama bitti, Test & Cila başladı!';
-              sfx.click();
+              pushNews('PROJE', 'Kodlama tamamlandı, Test & Cila başladı!');
             }
           } else if (p.phase === 'polish') {
-            const gain = out.p * (0.9 + Math.random() * 0.25);
+            const fMult = p.focus === 'polish' ? 1.25 : 1.0;
+            const gain = out.p * (0.92 + Math.random() * 0.2);
             p.prog.p = Math.min(p.req.p, p.prog.p + gain);
-            p.qual.p += gain * (0.9 + Math.random() * 0.3);
+            p.qual.p += gain * fMult * (0.9 + Math.random() * 0.25);
+
             if (p.bugs > 0) {
-              const fixCh = Math.min(0.92, 0.40 + (out.p / 26) + out.bugRed * 0.4);
+              const fixCh = Math.min(0.94, 0.42 + (out.p / 24) + out.bugRed * 0.35 + (p.focus === 'polish' ? 0.2 : 0));
               if (Math.random() < fixCh) {
                 p.bugs = Math.max(0, p.bugs - 1);
-                if (out.p >= 12 && p.bugs > 0 && Math.random() < 0.4) p.bugs -= 1;
+                if (popActor) spawnFloater(popActor.gx, popActor.gy, 1.5, '✓ Hata Temiz', '#1f9d55');
               }
+            } else if (popActor) {
+              spawnFloater(popActor.gx, popActor.gy, 1.5, '+Cila', '#1f9d55');
             }
+
             if (p.prog.p >= p.req.p) {
+              // Give XP to workers
+              getAllWorkers().forEach(w => {
+                w.xp += 1;
+                if (w.xp >= w.level * 2) {
+                  w.xp = 0; w.level += 1; w.d += 1; w.c += 1; w.p += 1;
+                }
+              });
               state.pendingLaunch = p;
               state.project = null;
-              stopPlay();
               sfx.fanfare();
               openLaunchModal();
             }
           }
-          spawnTeamBubbles(currentPhase, gotBug, dailySales);
-        } else if (dailySales > 0) {
-          spawnFloater(120 + (Math.random() * 44 - 22), 84, '+' + fmt(dailySales), '#15803d');
         }
 
-        // Weekly expense
+        // 7. Weekly rent & salaries
         if (state.day % 7 === 0) {
           const exp = getWeeklyExpense();
           state.cash -= exp;
-          state.lastMsg = '🧾 Haftalık kira ve maaş ödendi: -' + fmt(exp);
-          spawnFloater(120, 62, '-' + fmt(exp), '#dc2626');
+          pushNews('FİNANS', 'Haftalık kira ve maaşlar ödendi (-' + fmt(exp) + ').');
+          spawnFloater(3.8, 1.2, 1.8, '-' + fmt(exp), '#d63b3b');
           if (state.cash < 0) sfx.bad();
         }
 
-        // Bankruptcy
+        // 8. Worker requests check
+        maybeSpawnWorkerRequest();
+
+        // 9. Bankruptcy check
         if (state.cash <= BANKRUPT_LIMIT) {
           state.bankrupt = true;
-          stopPlay();
+          paused = true;
           sfx.bad();
           saveState();
           renderHUD();
@@ -1135,483 +1728,30 @@
           return;
         }
 
-        saveState();
         renderHUD();
-        renderStageOverlay();
-        if (activeSheet) renderSheetContent();
-      }
-
-      // Manual tap boost on canvas!
-      function handleCanvasTap(ev) {
-        if (state.bankrupt || state.pendingLaunch) return;
-        const rect = canvas.getBoundingClientRect();
-        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
-        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
-        const lx = ((clientX - rect.left) / rect.width) * CW;
-        const ly = ((clientY - rect.top) / rect.height) * CH;
-
-        sfx.tap();
-
-        if (state.project) {
-          const p = state.project;
-          const boost = 1.6;
-          if (p.phase === 'design') {
-            p.prog.d = Math.min(p.req.d, p.prog.d + boost);
-            p.qual.d += boost;
-            spawnFloater(lx, ly - 8, '+2 Tasarım', '#7c3aed');
-          } else if (p.phase === 'code') {
-            p.prog.c = Math.min(p.req.c, p.prog.c + boost);
-            p.qual.c += boost;
-            spawnFloater(lx, ly - 8, '+2 Kod', '#2563eb');
-          } else if (p.phase === 'polish') {
-            p.prog.p = Math.min(p.req.p, p.prog.p + boost);
-            p.qual.p += boost;
-            if (p.bugs > 0 && Math.random() < 0.18) {
-              p.bugs -= 1;
-              spawnFloater(lx, ly - 8, 'Hata Giderildi!', '#16a34a');
-            } else {
-              spawnFloater(lx, ly - 8, '+2 Cila', '#16a34a');
-            }
-          }
-          renderStageOverlay();
-        } else {
-          spawnFloater(lx, ly - 8, '☕ Hazır!', '#d97706');
+        renderStageTop();
+        if (activeSheet && activeSheet !== 'project') {
+          // Light refresh without interrupting form typing/picking
+          if (activeSheet === 'games' || activeSheet === 'market') renderSheet();
         }
       }
 
-      // --- PLAYBACK ---
-      function startPlay() {
-        if (state.bankrupt || state.pendingLaunch) return;
-        isPlaying = true;
-        clearInterval(tickTimer);
-        tickTimer = setInterval(advanceDay, speedMode === 1 ? 1050 : 460);
-        updateTimeButtons();
-      }
-
-      function stopPlay() {
-        isPlaying = false;
-        clearInterval(tickTimer);
-        tickTimer = null;
-        updateTimeButtons();
-      }
-
-      function updateTimeButtons() {
-        const bPlay = document.getElementById('btnPlayPause');
-        const bSpd = document.getElementById('btnSpeed');
-        const bNext = document.getElementById('btnNextDay');
-        bPlay.textContent = isPlaying ? '⏸ Durdur' : '⏱ Akış';
-        bPlay.classList.toggle('active', isPlaying);
-        bSpd.textContent = speedMode === 1 ? '1x' : '2x';
-        bSpd.classList.toggle('active', speedMode === 2);
-        const dis = state.bankrupt || !!state.pendingLaunch;
-        bPlay.disabled = dis;
-        bNext.disabled = dis;
-      }
-
-      // --- HUD & STAGE OVERLAY ---
-      function renderHUD() {
-        const week = Math.floor((state.day - 1) / 7) + 1;
-        const dow = ((state.day - 1) % 7) + 1;
-        const left = 7 - dow;
-
-        document.getElementById('hudStudioName').textContent = state.studioName;
-        document.getElementById('hudDate').textContent = 'H' + week + ' • G' + dow;
-
-        const cashEl = document.getElementById('hudCash');
-        const cashBox = document.getElementById('hudCashBox');
-        cashEl.textContent = fmt(state.cash);
-        cashEl.className = 'stat-v ' + (state.cash >= 0 ? 'c-green' : 'c-red');
-        cashBox.classList.toggle('danger', state.cash < 0);
-
-        const dRev = getDailyRev();
-        document.getElementById('hudDailyIn').textContent = dRev > 0 ? '+' + Math.round(dRev) + '/g' : '';
-        document.getElementById('hudExpense').textContent = fmt(getWeeklyExpense());
-        document.getElementById('hudRentIn').textContent = left === 0 ? 'Bugün' : left + 'g';
-        document.getElementById('hudFans').textContent = state.fans.toLocaleString('tr-TR');
-
-        document.getElementById('hudDebtAlert').classList.toggle('show', state.cash < 0 && !state.bankrupt);
-        document.getElementById('stageTicker').textContent = state.lastMsg;
-        document.getElementById('dotProject').style.display = (!state.project && !state.pendingLaunch) ? 'block' : 'none';
-      }
-
-      function renderStageOverlay() {
-        const wrap = document.getElementById('stageTopOverlay');
-        const trend = getGenre(state.trendGenre);
-
-        if (state.project) {
-          const p = state.project;
-          const g = getGenre(p.genre);
-          const t = getTheme(p.theme);
-          let lbl = '1/3 Tasarım', pct = Math.round((p.prog.d / p.req.d) * 100), col = '#7c3aed';
-          if (p.phase === 'code') { lbl = '2/3 Kodlama'; pct = Math.round((p.prog.c / p.req.c) * 100); col = '#2563eb'; }
-          if (p.phase === 'polish') { lbl = '3/3 Test & Cila'; pct = Math.round((p.prog.p / p.req.p) * 100); col = '#16a34a'; }
-          pct = Math.min(100, pct);
-
-          wrap.innerHTML = `
-            <div class="mini-hud-card">
-              <div class="proj-bar-head">
-                <span>${g.ico} ${g.name} / ${t.name}</span>
-                <span><span style="color:${col};">${lbl} %${pct}</span>${p.bugs > 0 ? ' • <span class="c-red">🐞' + p.bugs + '</span>' : ''}</span>
-              </div>
-              <div class="px-progress">
-                <div class="px-progress-fill" style="width:${pct}%; background:${col};"></div>
-              </div>
-            </div>
-          `;
-        } else if (state.pendingLaunch) {
-          wrap.innerHTML = `
-            <div class="mini-hud-card row-between">
-              <span class="fw9">🎉 Oyun tamamlandı!</span>
-              <button class="px-btn green sm" id="btnQuickLaunch">Yayınla</button>
-            </div>
-          `;
-          document.getElementById('btnQuickLaunch').addEventListener('click', openLaunchModal);
-        } else {
-          wrap.innerHTML = `
-            <div class="mini-hud-card row-between">
-              <span style="font-size:11.5px; font-weight:800;">🔥 Trend: ${trend.ico} ${trend.name}</span>
-              <button class="px-btn primary sm" id="btnQuickNewProj">+ Yeni Oyun</button>
-            </div>
-          `;
-          document.getElementById('btnQuickNewProj').addEventListener('click', () => openSheet('project'));
-        }
-      }
-
-      // --- SHEETS (PROJECT, TEAM, OFFICE, GAMES) ---
-      function openSheet(name) {
-        sfx.click();
-        activeSheet = name;
-        document.querySelectorAll('.nav-item').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-sheet') === name);
-        });
-        renderSheetContent();
-        document.getElementById('mainSheet').classList.add('open');
-      }
-
-      function closeSheet() {
-        activeSheet = null;
-        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-        document.getElementById('mainSheet').classList.remove('open');
-      }
-
-      function renderSheetContent() {
-        const titleEl = document.getElementById('sheetTitle');
-        const body = document.getElementById('sheetBody');
-        if (!activeSheet) return;
-
-        if (activeSheet === 'project') {
-          titleEl.textContent = '🎮 Proje Yönetimi';
-          if (state.project) {
-            const p = state.project;
-            const g = getGenre(p.genre), t = getTheme(p.theme), sc = getScale(p.scale);
-            const pD = Math.min(100, Math.round((p.prog.d / p.req.d) * 100));
-            const pC = Math.min(100, Math.round((p.prog.c / p.req.c) * 100));
-            const pP = Math.min(100, Math.round((p.prog.p / p.req.p) * 100));
-            body.innerHTML = `
-              <div class="box">
-                <div class="row-between" style="margin-bottom:8px;">
-                  <strong>${g.ico} ${g.name} • ${t.ico} ${t.name}</strong>
-                  <span class="badge b-gray">${sc.name}</span>
-                </div>
-                <div class="muted" style="font-size:11.5px; margin-bottom:10px;">Geçen süre: ${p.days} gün • Ofis ekranına dokunarak ekstra hız kazandırabilirsin!</div>
-                <div style="margin-bottom:7px;">
-                  <div class="row-between" style="font-size:11.5px; font-weight:800; margin-bottom:3px;"><span>Tasarım</span><span>%${pD}</span></div>
-                  <div class="px-progress"><div class="px-progress-fill" style="width:${pD}%; background:#7c3aed;"></div></div>
-                </div>
-                <div style="margin-bottom:7px;">
-                  <div class="row-between" style="font-size:11.5px; font-weight:800; margin-bottom:3px;"><span>Kodlama</span><span>%${pC}</span></div>
-                  <div class="px-progress"><div class="px-progress-fill" style="width:${pC}%; background:#2563eb;"></div></div>
-                </div>
-                <div style="margin-bottom:10px;">
-                  <div class="row-between" style="font-size:11.5px; font-weight:800; margin-bottom:3px;"><span>Test & Cila</span><span>%${pP}</span></div>
-                  <div class="px-progress"><div class="px-progress-fill" style="width:${pP}%; background:#16a34a;"></div></div>
-                </div>
-                <div class="metrics-4">
-                  <div class="m-chip"><span>Tasarım</span><strong>${Math.round(p.qual.d)}</strong></div>
-                  <div class="m-chip"><span>Kod</span><strong>${Math.round(p.qual.c)}</strong></div>
-                  <div class="m-chip"><span>Cila</span><strong>${Math.round(p.qual.p)}</strong></div>
-                  <div class="m-chip"><span>Hata</span><strong class="${p.bugs > 0 ? 'c-red' : 'c-green'}">${p.bugs}</strong></div>
-                </div>
-              </div>
-            `;
-            return;
-          }
-
-          // New project picker
-          const sc = getScale(draft.scale);
-          const out = getOutput();
-          const est = Math.ceil(sc.work.d / out.d) + Math.ceil(sc.work.c / out.c) + Math.ceil(sc.work.p / out.p);
-          const canStart = (state.cash - sc.cost) > BANKRUPT_LIMIT;
-
-          body.innerHTML = `
-            <div class="sec-lbl">Ölçek</div>
-            <div class="opt-grid c3">
-              ${SCALES.map(s => `
-                <button class="opt-tile ${draft.scale === s.id ? 'sel' : ''}" data-ps="${s.id}">
-                  <strong>${s.name}</strong>
-                  <small>${fmt(s.cost)}</small>
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="sec-lbl">Oyun Türü</div>
-            <div class="opt-grid">
-              ${GENRES.map(g => `
-                <button class="opt-tile ${draft.genre === g.id ? 'sel' : ''}" data-pg="${g.id}">
-                  <strong>${g.ico} ${g.name}</strong>
-                  <small>${g.id === state.trendGenre ? '🔥 Trend (+%25)' : 'Normal'}</small>
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="sec-lbl">Tema</div>
-            <div class="opt-grid">
-              ${THEMES.map(t => `
-                <button class="opt-tile ${draft.theme === t.id ? 'sel' : ''}" data-pt="${t.id}">
-                  <strong>${t.ico} ${t.name}</strong>
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="box-soft">
-              <div class="row-between"><span>Maliyet:</span><strong>${fmt(sc.cost)}</strong></div>
-              <div class="row-between" style="margin-top:3px;"><span>Tahmini Süre:</span><strong>~${est} gün</strong></div>
-            </div>
-
-            <button class="px-btn primary block" id="btnStartProj" ${canStart ? '' : 'disabled'}>
-              ${canStart ? '▶ Projeyi Başlat' : 'Bütçe Yetersiz'}
-            </button>
-          `;
-
-          body.querySelectorAll('[data-ps]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.scale = b.dataset.ps; renderSheetContent(); }));
-          body.querySelectorAll('[data-pg]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.genre = b.dataset.pg; renderSheetContent(); }));
-          body.querySelectorAll('[data-pt]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.theme = b.dataset.pt; renderSheetContent(); }));
-          document.getElementById('btnStartProj').addEventListener('click', () => {
-            if ((state.cash - sc.cost) <= BANKRUPT_LIMIT) return;
-            sfx.fanfare();
-            state.cash -= sc.cost;
-            state.project = {
-              scale: draft.scale, genre: draft.genre, theme: draft.theme,
-              phase: 'design',
-              req: { d: sc.work.d, c: sc.work.c, p: sc.work.p },
-              prog: { d: 0, c: 0, p: 0 },
-              qual: { d: 0, c: 0, p: 0 },
-              bugs: 0, days: 0
-            };
-            state.lastMsg = '🛠️ Yeni proje başladı: ' + getGenre(draft.genre).name + ' / ' + getTheme(draft.theme).name;
-            saveState();
-            closeSheet();
-            renderHUD();
-            renderStageOverlay();
-          });
-        } else if (activeSheet === 'team') {
-          titleEl.textContent = '👥 Stüdyo Ekibi';
-          const off = getOffice();
-          const out = getOutput();
-          const full = state.staff.length >= off.cap;
-
-          body.innerHTML = `
-            <div class="metrics-4" style="grid-template-columns:repeat(3,1fr);">
-              <div class="m-chip"><span>Tasarım/G</span><strong class="c-purple">${out.d}</strong></div>
-              <div class="m-chip"><span>Kod/G</span><strong class="c-blue">${out.c}</strong></div>
-              <div class="m-chip"><span>Cila/G</span><strong class="c-green">${out.p}</strong></div>
-            </div>
-
-            <div class="sec-lbl">Mevcut Ekip (${state.staff.length}/${off.cap} Çalışan)</div>
-            <div class="box">
-              <div class="row-between">
-                <div><strong>Kurucu (Sen)</strong><div class="muted" style="font-size:11px;">Tasarım +6 • Kod +6 • Cila +5</div></div>
-                <span class="badge b-green">Kurucu</span>
-              </div>
-            </div>
-            ${state.staff.map(s => `
-              <div class="box row-between">
-                <div>
-                  <strong>${esc(s.name)}</strong> <span class="badge b-gray">${esc(s.role)}</span>
-                  <div class="muted" style="font-size:11px; margin-top:2px;">T+${s.d} K+${s.c} C+${s.p} • ${fmt(s.sal)}/hft</div>
-                </div>
-                <button class="px-btn soft-red sm" data-fire="${s.uid}">Çıkar</button>
-              </div>
-            `).join('')}
-
-            <div class="row-between" style="margin-top:4px;">
-              <span class="sec-lbl" style="margin:0;">İşe Alım Adayları</span>
-              <button class="px-btn sm" id="btnRefCand" ${state.cash < 500 ? 'disabled' : ''}>↻ Yenile (500 ₺)</button>
-            </div>
-            ${full ? `<div class="box-soft" style="border-color:var(--amber); background:var(--amber-soft); font-size:11.5px; font-weight:700;">Ofis kapasitesi dolu! Yeni kişi için Ofis sekmesinden stüdyoyu büyüt.</div>` : ''}
-            ${state.candidates.map(c => `
-              <div class="box row-between">
-                <div>
-                  <strong>${esc(c.name)}</strong> <span class="badge b-blue">${esc(c.role)}</span>
-                  <div class="muted" style="font-size:11px; margin-top:2px;">T+${c.d} K+${c.c} C+${c.p} • Maaş: ${fmt(c.sal)}/hft</div>
-                </div>
-                <button class="px-btn primary sm" data-hire="${c.uid}" ${(state.cash < c.hire || full) ? 'disabled' : ''}>${fmt(c.hire)}</button>
-              </div>
-            `).join('')}
-          `;
-
-          const refBtn = document.getElementById('btnRefCand');
-          if (refBtn) {
-            refBtn.addEventListener('click', () => {
-              if (state.cash < 500) return;
-              sfx.click();
-              state.cash -= 500;
-              state.candidates = [makeCandidate(), makeCandidate(), makeCandidate(), makeCandidate()];
-              saveState(); renderHUD(); renderSheetContent();
-            });
-          }
-
-          body.querySelectorAll('[data-hire]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const i = state.candidates.findIndex(x => x.uid === btn.dataset.hire);
-              if (i === -1) return;
-              const c = state.candidates[i];
-              if (state.cash < c.hire || state.staff.length >= getOffice().cap) return;
-              sfx.coin();
-              state.cash -= c.hire;
-              state.staff.push(c);
-              state.candidates.splice(i, 1);
-              if (state.candidates.length === 0) state.candidates = [makeCandidate(), makeCandidate(), makeCandidate()];
-              state.lastMsg = '👋 ' + c.name + ' (' + c.role + ') masasına oturdu!';
-              saveState(); renderHUD(); renderSheetContent();
-            });
-          });
-
-          body.querySelectorAll('[data-fire]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const i = state.staff.findIndex(x => x.uid === btn.dataset.fire);
-              if (i === -1) return;
-              sfx.click();
-              const rm = state.staff.splice(i, 1)[0];
-              state.lastMsg = rm.name + ' ekipten ayrıldı.';
-              saveState(); renderHUD(); renderSheetContent();
-            });
-          });
-        } else if (activeSheet === 'office') {
-          titleEl.textContent = '🪑 Ofis & Ekipman';
-          const cur = getOffice();
-          const nxt = OFFICES[state.officeLv + 1] || null;
-
-          body.innerHTML = `
-            <div class="box">
-              <div class="row-between" style="margin-bottom:5px;">
-                <strong>🏢 ${cur.name}</strong>
-                <span class="badge b-blue">${fmt(cur.rent)}/hft kira</span>
-              </div>
-              <div class="muted" style="font-size:11.5px; margin-bottom:8px;">${cur.desc}</div>
-              ${nxt ? `
-                <div class="box-soft" style="background:var(--blue-soft); border-color:var(--blue);">
-                  <div class="fw9" style="margin-bottom:2px;">Sonraki: ${nxt.name}</div>
-                  <div style="font-size:11px; margin-bottom:8px;">${nxt.desc} Yeni kira: ${fmt(nxt.rent)}/hft</div>
-                  <button class="px-btn primary block" id="btnUpgOff" ${state.cash < nxt.price ? 'disabled' : ''}>Taşın (${fmt(nxt.price)})</button>
-                </div>
-              ` : `<span class="badge b-green">En üst stüdyo seviyesi!</span>`}
-            </div>
-
-            <div class="sec-lbl">Ofis Ekipmanları (Sahneye Eklenir)</div>
-            ${EQUIPMENT.map(eq => {
-              const owned = state.equipment.includes(eq.id);
-              return `
-                <div class="box row-between" style="${owned ? 'opacity:0.75;' : ''}">
-                  <div>
-                    <strong>${eq.name}</strong>
-                    <div class="muted" style="font-size:11px; margin-top:2px;">${eq.desc}</div>
-                  </div>
-                  ${owned
-                    ? `<span class="badge b-green">Kurulu ✓</span>`
-                    : `<button class="px-btn primary sm" data-eq="${eq.id}" ${state.cash < eq.price ? 'disabled' : ''}>${fmt(eq.price)}</button>`
-                  }
-                </div>
-              `;
-            }).join('')}
-          `;
-
-          const upg = document.getElementById('btnUpgOff');
-          if (upg && nxt) {
-            upg.addEventListener('click', () => {
-              if (state.cash < nxt.price) return;
-              sfx.fanfare();
-              state.cash -= nxt.price;
-              state.officeLv += 1;
-              state.lastMsg = '🏢 Yeni stüdyoya taşınıldı: ' + nxt.name + '!';
-              saveState(); renderHUD(); renderSheetContent();
-            });
-          }
-
-          body.querySelectorAll('[data-eq]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const eq = EQUIPMENT.find(e => e.id === btn.dataset.eq);
-              if (!eq || state.equipment.includes(eq.id) || state.cash < eq.price) return;
-              sfx.coin();
-              state.cash -= eq.price;
-              state.equipment.push(eq.id);
-              state.lastMsg = '🪑 Ofise eklendi: ' + eq.name;
-              saveState(); renderHUD(); renderSheetContent();
-            });
-          });
-        } else if (activeSheet === 'games') {
-          titleEl.textContent = '🏆 Oyunlar & Kayıt';
-          const best = state.games.length ? Math.max(...state.games.map(g => g.score)).toFixed(1) : '—';
-          const tot = state.games.reduce((s, g) => s + g.totalRev, 0);
-
-          body.innerHTML = `
-            <div class="metrics-4" style="grid-template-columns:repeat(3,1fr);">
-              <div class="m-chip"><span>Oyun</span><strong>${state.games.length}</strong></div>
-              <div class="m-chip"><span>En İyi</span><strong class="c-green">${best}</strong></div>
-              <div class="m-chip"><span>Gelir</span><strong style="font-size:11px;">${fmt(tot)}</strong></div>
-            </div>
-
-            <div class="sec-lbl">Yayınlanan Oyunlar</div>
-            ${state.games.length === 0
-              ? `<div class="box-soft muted" style="font-size:12px;">Henüz piyasaya sürülmüş oyun yok.</div>`
-              : state.games.map(g => `
-                <div class="box">
-                  <div class="row-between">
-                    <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-                      <div class="score-sq ${scoreCls(g.score)}">${g.score.toFixed(1)}</div>
-                      <div style="min-width:0;">
-                        <div class="fw9" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(g.title)}</div>
-                        <div class="muted" style="font-size:11px;">${getGenre(g.genre).name} • ${getTheme(g.theme).name}</div>
-                      </div>
-                    </div>
-                    <span class="badge ${g.active ? 'b-green' : 'b-gray'}">${g.active ? 'Satışta' : 'Arşiv'}</span>
-                  </div>
-                  <div class="row-between" style="margin-top:7px; font-size:11.5px;">
-                    <span class="muted">${g.active ? '+' + fmt(g.lastRev) + '/gün' : g.releaseDay + '. günde çıktı'}</span>
-                    <strong class="c-green">Toplam: ${fmt(g.totalRev)}</strong>
-                  </div>
-                </div>
-              `).join('')
-            }
-
-            <div class="sec-lbl" style="margin-top:6px;">Kayıt</div>
-            <div class="box">
-              <div class="muted" style="font-size:11.5px; margin-bottom:8px;">İlerlemen tarayıcıya otomatik kaydedilir.</div>
-              <button class="px-btn soft-red block" id="btnResetAsk">🗑️ İlerlemeyi Sıfırla</button>
-            </div>
-          `;
-
-          document.getElementById('btnResetAsk').addEventListener('click', () => {
-            if (confirm('Tüm ilerleme silinip yeni stüdyo açılsın mı?')) {
-              resetAll();
-            }
-          });
-        }
-      }
-
-      // --- LAUNCH & REVIEW ---
+      // ============================================================
+      // PUBLISH & CRITIC REVIEWS
+      // ============================================================
       function openLaunchModal() {
         closeSheet();
         const p = state.pendingLaunch;
         if (!p) return;
-        document.getElementById('launchDesc').textContent =
-          getScale(p.scale).name + ' ölçekli ' + getGenre(p.genre).name + ' (' + getTheme(p.theme).name + ') oyunu ' + p.days + ' günde bitti!';
-        document.getElementById('inpGameTitle').value = randTitle(p.genre, p.theme);
+        const pl = getPlat(p.platform), g = getGenre(p.genre), t = getTheme(p.theme);
+        document.getElementById('launchSummary').textContent =
+          `${pl.ico} ${pl.name} için hazırlanan ${getScale(p.scale).name} ölçekli ${g.name} (${t.name}) projesi ${p.days} günde bitti.`;
+        document.getElementById('inpTitle').value = randTitle(p.genre, p.theme);
         document.getElementById('launchMetrics').innerHTML = `
-          <div class="m-chip"><span>Tasarım</span><strong>${Math.round(p.qual.d)}</strong></div>
-          <div class="m-chip"><span>Kod</span><strong>${Math.round(p.qual.c)}</strong></div>
-          <div class="m-chip"><span>Cila</span><strong>${Math.round(p.qual.p)}</strong></div>
-          <div class="m-chip"><span>Hata</span><strong class="${p.bugs > 0 ? 'c-red' : 'c-green'}">${p.bugs}</strong></div>
+          <div class="metric"><span>Tasarım</span><strong>${Math.round(p.qual.d)}</strong></div>
+          <div class="metric"><span>Kod</span><strong>${Math.round(p.qual.c)}</strong></div>
+          <div class="metric"><span>Cila</span><strong>${Math.round(p.qual.p)}</strong></div>
+          <div class="metric"><span>Hata</span><strong class="${p.bugs > 0 ? 'c-red' : 'c-green'}">${p.bugs}</strong></div>
         `;
         document.getElementById('launchSheet').classList.add('open');
       }
@@ -1619,413 +1759,1390 @@
       function publishGame() {
         const p = state.pendingLaunch;
         if (!p) return;
-        const title = document.getElementById('inpGameTitle').value.trim() || randTitle(p.genre, p.theme);
+        const title = document.getElementById('inpTitle').value.trim() || randTitle(p.genre, p.theme);
         const sc = getScale(p.scale);
-        const out = getOutput();
+        const pl = getPlat(p.platform);
+        const out = getStudioOutput();
         const off = getOffice();
 
         const syn = (SYNERGY[p.genre] && SYNERGY[p.genre][p.theme]) || 0;
+        const platFit = pl.favGenres.includes(p.genre) ? 0.65 : -0.25;
         const totQ = p.qual.d + p.qual.c + p.qual.p;
         const expW = p.req.d + p.req.c + p.req.p;
-        const spdB = Math.min(1.6, (out.d + out.c + out.p) / 36);
-        const baseScore = 5.4 + ((totQ / Math.max(1, expW)) - 0.9) * 3.4 + spdB * 0.75 + out.score;
-        const bugPen = Math.min(2.4, p.bugs * 0.35);
-        let score = baseScore + syn + (Math.random() * 0.9 - 0.45) - bugPen;
-        score = Math.max(2.1, Math.min(9.9, Math.round(score * 10) / 10));
+        const spdB = Math.min(1.5, (out.d + out.c + out.p) / 40);
 
-        const fanF = 1 + Math.pow(state.fans, 0.56) * 0.095;
-        const scoreF = Math.pow(score / 6.2, 2.35);
-        const trendB = p.genre === state.trendGenre ? 1.25 : 1.0;
-        const baseRev = Math.round(520 * sc.revMult * scoreF * fanF * trendB * (1 + off.bonus));
+        const baseScore = 5.3 + ((totQ / Math.max(1, expW)) - 0.9) * 3.1 + spdB * 0.7 + out.score;
+        const bugPen = Math.min(2.4, p.bugs * 0.36);
+        let score = baseScore + syn + platFit + (Math.random() * 0.8 - 0.4) - bugPen;
+        score = Math.max(2.0, Math.min(9.9, Math.round(score * 10) / 10));
+
+        // Sales calculation: Platform share + Market Demand Match!
+        let demandMult = 1.0;
+        let hitNotes = [];
+        if (p.platform === state.market.hotPlatform && p.genre === state.market.hotGenre) {
+          demandMult = 1.65;
+          hitNotes.push('🔥 Halkın aradığı Konsol + Tür ikilisini tam tutturdun (+%65 satış)!');
+        } else if (p.platform === state.market.hotPlatform) {
+          demandMult = 1.25;
+          hitNotes.push('📺 Popüler platformda çıkış (+%25 satış)');
+        } else if (p.genre === state.market.hotGenre) {
+          demandMult = 1.25;
+          hitNotes.push('📈 Trend türde çıkış (+%25 satış)');
+        }
+        if (p.theme === state.market.hotTheme) {
+          demandMult += 0.2;
+          hitNotes.push('✨ Trend tema bonusu (+%20 satış)');
+        }
+
+        const platShareMult = pl.share / 26;
+        const fanMult = 1 + Math.pow(state.fans, 0.54) * 0.09;
+        const scoreMult = Math.pow(score / 6.1, 2.35);
+        const baseRev = Math.round(540 * sc.revMult * platShareMult * scoreMult * fanMult * demandMult * (1 + off.bonus));
 
         let fanDelta = 0;
-        if (score >= 8.5) fanDelta = Math.round((45 + Math.random() * 35) * sc.revMult);
-        else if (score >= 7.0) fanDelta = Math.round((20 + Math.random() * 20) * sc.revMult);
-        else if (score >= 5.5) fanDelta = Math.round((6 + Math.random() * 8) * sc.revMult);
-        else fanDelta = -Math.min(Math.floor(state.fans * 0.12), 18);
-
+        if (score >= 8.5) fanDelta = Math.round((55 + Math.random() * 35) * sc.revMult * platShareMult);
+        else if (score >= 7.0) fanDelta = Math.round((24 + Math.random() * 20) * sc.revMult);
+        else if (score >= 5.5) fanDelta = Math.round((8 + Math.random() * 8) * sc.revMult);
+        else fanDelta = -Math.min(Math.floor(state.fans * 0.12), 20);
         state.fans = Math.max(20, state.fans + fanDelta);
 
         const gName = getGenre(p.genre).name;
         const tName = getTheme(p.theme).name;
-        const quotes = score >= 7.8
-          ? [gName + ' ve ' + tName + ' harika kaynaşmış!', 'Elimizden bırakamadık, tertemiz iş.', 'Stüdyonun en parlak işi olmuş.']
+        const pool = score >= 7.9
+          ? [`${pl.short} için çıkan en keyifli ${gName.toLowerCase()} yapımlarından biri!`, `${tName} havası ve akış kusursuz oturmuş.`, `Saatlerin nasıl geçtiğini anlamadık.`]
           : (score >= 5.8
-            ? ['Sağlam temel, türün severleri beğenir.', 'Keyifli ama birkaç eksiği var.', tName + ' havası güzel yakalanmış.']
-            : ['Biraz aceleye gelmiş gibi duruyor.', 'Daha fazla cila ve test lazımdı.', 'Fikir hoş ama uygulama zayıf kalmış.']);
+            ? [`${pl.short} oyuncuları için dengeli ve keyifli bir iş.`, `Temel fikir güzel, birkaç küçük pürüzü var.`, `${tName} atmosferi hoş duruyor.`]
+            : [`İyi niyetli ama henüz tam pişmemiş.`, `Piyasaya çıkmadan biraz daha test edilmeliydi.`, `${pl.short} kitlesini yakalamakta zorlanıyor.`]);
 
         const reviews = CRITICS.map((name, idx) => {
           const s = Math.max(1.5, Math.min(10, Math.round((score + (Math.random() - 0.5)) * 10) / 10));
-          let q = quotes[idx];
-          if (idx === 1 && p.bugs >= 3) q = 'Çıkış günündeki hatalar keyfi biraz kaçırıyor.';
-          if (idx === 2 && syn <= -0.5) q = gName + ' ile ' + tName + ' pek uyuşmamış.';
+          let q = pool[idx];
+          if (idx === 1 && p.bugs >= 3) q = 'Çıkış günündeki teknik hatalar deneyimi baltalıyor.';
+          if (idx === 2 && platFit < 0) q = `${gName} türü ${pl.short} kitlesine tam uymamış gibi.`;
           return { name, s, q };
         });
 
         const game = {
           id: state.nextId++,
-          title, scale: p.scale, genre: p.genre, theme: p.theme,
+          title, platform: p.platform, scale: p.scale, genre: p.genre, theme: p.theme,
           score, releaseDay: state.day, days: 0,
-          baseRev, lastRev: baseRev, totalRev: 0, active: true, syn, reviews
+          baseRev, lastRev: baseRev, totalRev: 0, active: true, reviews
         };
 
         state.games.unshift(game);
         state.pendingLaunch = null;
-        state.lastMsg = '🚀 "' + title + '" çıktı! Puan: ' + score.toFixed(1) + '/10';
+        pushNews('ÇIKIŞ', `🚀 "${title}" (${pl.short}) yayınlandı! Ortalama puan: ${score.toFixed(1)}/10.`);
         saveState();
 
         document.getElementById('launchSheet').classList.remove('open');
         sfx.coin();
         renderHUD();
-        renderStageOverlay();
-        updateTimeButtons();
+        renderStageTop();
 
-        // Show Review Sheet
-        const synTxt = syn >= 1 ? '✨ Harika Tür/Tema Uyumu!' : (syn > 0 ? '👍 İyi Uyum' : (syn < 0 ? '⚠️ Zayıf Uyum' : 'Normal Uyum'));
         document.getElementById('reviewBody').innerHTML = `
-          <div class="box row-between">
+          <div class="card row">
             <div>
-              <span class="badge b-blue">${gName} • ${tName}</span>
-              <div class="fw9" style="font-size:16px; margin-top:5px;">${esc(title)}</div>
-              <div style="font-size:11.5px; margin-top:2px;">${synTxt}</div>
+              <span class="badge b-blue">${pl.ico} ${pl.short} • ${gName}</span>
+              <div class="fw8" style="font-size:16px; margin-top:5px;">${esc(title)}</div>
+              <div class="muted" style="font-size:11.5px; margin-top:2px;">
+                ${syn >= 1 ? '✨ Harika Tür/Tema Uyumu' : (syn < 0 ? '⚠️ Zayıf Tür/Tema Uyumu' : 'Normal Tür/Tema Uyumu')}
+                • ${platFit > 0 ? '✅ Platforma Çok Uygun' : 'ℹ️ Platformda Niş Tür'}
+              </div>
             </div>
-            <div class="score-sq ${scoreCls(score)}" style="width:56px; height:56px; font-size:20px;">${score.toFixed(1)}</div>
+            <div class="score-pill ${scoreCls(score)}" style="width:58px; height:58px; font-size:21px;">${score.toFixed(1)}</div>
           </div>
+          ${hitNotes.length ? `<div class="card-soft" style="background:var(--green-soft); border-color:#9ce2bc; font-size:12px; font-weight:700; color:#166534;">${hitNotes.join('<br/>')}</div>` : ''}
           ${reviews.map(r => `
-            <div class="box-soft">
-              <div class="row-between" style="font-size:11.5px; font-weight:800; margin-bottom:3px;">
+            <div class="card-soft">
+              <div class="row" style="font-size:12px; font-weight:800; margin-bottom:3px;">
                 <span>${r.name}</span><span class="c-blue">${r.s.toFixed(1)} / 10</span>
               </div>
-              <div style="font-size:12px;">“${esc(r.q)}”</div>
+              <div style="font-size:12.5px;">“${esc(r.q)}”</div>
             </div>
           `).join('')}
-          <div class="muted" style="font-size:11.5px; font-weight:700;">
-            İlk gün satış tahmini: ~${fmt(baseRev)} • ${fanDelta >= 0 ? '+' + fanDelta : fanDelta} takipçi
+          <div class="muted" style="font-size:12px; font-weight:600;">
+            İlk gün tahmini gelir: ~${fmt(baseRev)} • ${fanDelta >= 0 ? '+' + fanDelta : fanDelta} takipçi
           </div>
-          <button class="px-btn primary block" id="btnRevOk">Ofise Dön</button>
+          <button class="btn btn-primary btn-block" id="btnCloseRev">Ofise Dön</button>
         `;
-        document.getElementById('btnRevOk').addEventListener('click', () => {
+        document.getElementById('btnCloseRev').addEventListener('click', () => {
           sfx.click();
           document.getElementById('reviewSheet').classList.remove('open');
         });
         document.getElementById('reviewSheet').classList.add('open');
       }
 
+      // ============================================================
+      // UI RENDERING (HUD, OVERLAYS, SHEETS)
+      // ============================================================
+      function renderHUD() {
+        const year = Math.floor((state.day - 1) / 360) + 1;
+        const week = Math.floor(((state.day - 1) % 360) / 7) + 1;
+        const dow = ((state.day - 1) % 7) + 1;
+        const rentLeft = 7 - dow;
+        const off = getOffice();
+
+        document.getElementById('hudName').textContent = state.studioName;
+        document.getElementById('hudSub').textContent = `${off.name} • ${1 + state.staff.length}/${1 + off.cap} Masa`;
+        document.getElementById('hudDateText').textContent = `Y${year} • H${week}`;
+
+        const cashEl = document.getElementById('hudCash');
+        cashEl.textContent = fmt(state.cash);
+        cashEl.className = 'stat-val ' + (state.cash >= 0 ? 'c-green' : 'c-red');
+        document.getElementById('hudCashBox').classList.toggle('neg', state.cash < 0);
+
+        const rev = getDailyRev();
+        document.getElementById('hudRevMini').textContent = rev > 0 ? '+' + Math.round(rev) + '/g' : '';
+        document.getElementById('hudExp').textContent = fmt(getWeeklyExpense());
+        document.getElementById('hudRentIn').textContent = rentLeft === 0 ? 'Bugün' : rentLeft + 'g';
+        document.getElementById('hudFans').textContent = state.fans.toLocaleString('tr-TR');
+
+        document.getElementById('hudDebt').classList.toggle('show', state.cash < 0 && !state.bankrupt);
+
+        // News ticker
+        const latest = state.news[0];
+        if (latest) {
+          document.getElementById('tickerText').textContent = latest.text;
+        }
+
+        // Notification dots
+        document.getElementById('dotProj').style.display = (!state.project && !state.contract && !state.pendingLaunch) ? 'block' : 'none';
+        document.getElementById('dotNews').style.display = state.unreadNews ? 'block' : 'none';
+        document.getElementById('dotTeam').style.display = state.pendingRequest ? 'block' : 'none';
+
+        // Speed buttons
+        const pBtn = document.getElementById('btnPause');
+        pBtn.textContent = paused ? '▶' : '⏸';
+        pBtn.className = 'spd-btn ' + (paused ? 'paused' : 'on');
+        const sBtn = document.getElementById('btnSpeed');
+        sBtn.textContent = speed + 'x';
+        sBtn.className = 'spd-btn ' + (speed > 1 ? 'on' : '');
+      }
+
+      function renderStageTop() {
+        const el = document.getElementById('stageTop');
+        let html = '';
+
+        if (state.project) {
+          const p = state.project;
+          const pl = getPlat(p.platform), g = getGenre(p.genre);
+          let lbl = '1/3 Tasarım', pct = Math.round((p.prog.d / p.req.d) * 100), col = '#7c3aed';
+          if (p.phase === 'code') { lbl = '2/3 Kodlama'; pct = Math.round((p.prog.c / p.req.c) * 100); col = '#2f6fed'; }
+          if (p.phase === 'polish') { lbl = '3/3 Test & Cila'; pct = Math.round((p.prog.p / p.req.p) * 100); col = '#1f9d55'; }
+          pct = Math.min(100, pct);
+
+          html += `
+            <div class="glass-card" id="cardActiveProj">
+              <div class="proj-head">
+                <span>${pl.ico} ${pl.short} • ${g.ico} ${g.name}</span>
+                <span><span style="color:${col};">${lbl} %${pct}</span>${p.bugs > 0 ? ` • <span class="c-red">🐞${p.bugs}</span>` : ''}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${col};"></div></div>
+            </div>
+          `;
+        } else if (state.contract) {
+          const c = state.contract;
+          const pct = Math.round(((c.totalDays - c.daysLeft) / c.totalDays) * 100);
+          html += `
+            <div class="glass-card">
+              <div class="proj-head">
+                <span>📄 Sözleşme: ${esc(c.name)}</span>
+                <span class="c-amber">${c.daysLeft} gün kaldı (+${fmt(c.pay)})</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:#d97706;"></div></div>
+            </div>
+          `;
+        } else if (state.pendingLaunch) {
+          html += `
+            <div class="glass-card row">
+              <span class="fw8">🎉 Oyunun yayına hazır!</span>
+              <button class="btn btn-green btn-sm" id="btnQuickPub">Yayınla</button>
+            </div>
+          `;
+        } else {
+          const hp = getPlat(state.market.hotPlatform);
+          const hg = getGenre(state.market.hotGenre);
+          html += `
+            <div class="glass-card row">
+              <div style="font-size:11.5px; font-weight:700; min-width:0;">
+                🔥 Talep: <strong>${hp.short} + ${hg.name}</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnQuickStart" style="flex-shrink:0;">+ Oyun Başlat</button>
+            </div>
+          `;
+        }
+
+        if (state.pendingRequest) {
+          html += `
+            <button class="req-pill" id="btnOpenReqPill">
+              💬 <span>${esc(state.pendingRequest.workerName)} seninle konuşmak istiyor!</span>
+            </button>
+          `;
+        }
+
+        el.innerHTML = html;
+
+        const qs = document.getElementById('btnQuickStart');
+        if (qs) qs.addEventListener('click', () => openSheet('project'));
+        const qp = document.getElementById('btnQuickPub');
+        if (qp) qp.addEventListener('click', openLaunchModal);
+        const rp = document.getElementById('btnOpenReqPill');
+        if (rp) rp.addEventListener('click', openRequestModal);
+      }
+
+      function openRequestModal() {
+        const req = state.pendingRequest;
+        if (!req) return;
+        sfx.click();
+        document.getElementById('eventTitle').textContent = req.title;
+        const canAfford = !req.cost || (state.cash - req.cost > BANKRUPT_LIMIT);
+
+        document.getElementById('eventBody').innerHTML = `
+          <div class="card-soft">
+            <div class="fw8" style="font-size:14px;">${esc(req.workerName)} <span class="badge b-gray" style="margin-left:4px;">${esc(req.workerRole)}</span></div>
+            <p style="margin:8px 0 0; font-size:13.5px; line-height:1.45;">${esc(req.text)}</p>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+            <div>✅ <strong>Kabul:</strong> ${esc(req.yesMeta)}</div>
+            <div>❌ <strong>Red:</strong> ${esc(req.noMeta)}</div>
+          </div>
+          <div class="gap-btns" style="margin-top:4px;">
+            <button class="btn btn-soft" id="btnReqNo">${esc(req.noLabel)}</button>
+            <button class="btn btn-primary" id="btnReqYes" ${canAfford ? '' : 'disabled'}>${esc(req.yesLabel)}</button>
+          </div>
+        `;
+        document.getElementById('btnReqYes').addEventListener('click', () => resolveRequest(true));
+        document.getElementById('btnReqNo').addEventListener('click', () => resolveRequest(false));
+        document.getElementById('eventSheet').classList.add('open');
+      }
+
+      // --- DRAWER SHEETS ---
+      function openSheet(name) {
+        sfx.click();
+        activeSheet = name;
+        if (name === 'market') state.unreadNews = false;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sheet === name));
+        renderHUD();
+        renderSheet();
+        document.getElementById('mainSheet').classList.add('open');
+      }
+
+      function closeSheet() {
+        activeSheet = null;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('mainSheet').classList.remove('open');
+      }
+
+      function renderSheet() {
+        const title = document.getElementById('sheetTitle');
+        const body = document.getElementById('sheetBody');
+        if (!activeSheet) return;
+
+        // 1. PROJECT SHEET
+        if (activeSheet === 'project') {
+          title.textContent = '🕹️ Yeni Proje & Sözleşmeler';
+          if (state.project) {
+            const p = state.project;
+            const pl = getPlat(p.platform), g = getGenre(p.genre), t = getTheme(p.theme);
+            const dP = Math.min(100, Math.round((p.prog.d / p.req.d) * 100));
+            const cP = Math.min(100, Math.round((p.prog.c / p.req.c) * 100));
+            const pP = Math.min(100, Math.round((p.prog.p / p.req.p) * 100));
+            body.innerHTML = `
+              <div class="card">
+                <div class="row" style="margin-bottom:6px;">
+                  <strong>${pl.ico} ${pl.name}</strong>
+                  <span class="badge b-blue">${getScale(p.scale).name}</span>
+                </div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:10px;">${g.ico} ${g.name} • ${t.ico} ${t.name} • Odak: ${getFocus(p.focus).name}</div>
+                <div style="margin-bottom:7px;">
+                  <div class="row" style="font-size:12px; font-weight:700; margin-bottom:3px;"><span>Tasarım</span><span>%${dP}</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${dP}%; background:#7c3aed;"></div></div>
+                </div>
+                <div style="margin-bottom:7px;">
+                  <div class="row" style="font-size:12px; font-weight:700; margin-bottom:3px;"><span>Kodlama</span><span>%${cP}</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${cP}%; background:#2f6fed;"></div></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <div class="row" style="font-size:12px; font-weight:700; margin-bottom:3px;"><span>Test & Cila</span><span>%${pP}</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pP}%; background:#1f9d55;"></div></div>
+                </div>
+                <div class="metrics">
+                  <div class="metric"><span>Tasarım</span><strong>${Math.round(p.qual.d)}</strong></div>
+                  <div class="metric"><span>Kod</span><strong>${Math.round(p.qual.c)}</strong></div>
+                  <div class="metric"><span>Cila</span><strong>${Math.round(p.qual.p)}</strong></div>
+                  <div class="metric"><span>Hata</span><strong class="${p.bugs > 0 ? 'c-red' : 'c-green'}">${p.bugs}</strong></div>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          if (state.contract) {
+            body.innerHTML = `<div class="card">Ekip şu an <strong>${esc(state.contract.name)}</strong> sözleşmesi üzerinde çalışıyor (${state.contract.daysLeft} gün kaldı). Bitince yeni oyun başlatabilirsin.</div>`;
+            return;
+          }
+
+          const availPlats = PLATFORMS.filter(p => state.announcedPlatforms.includes(p.id) && state.day < p.retireDay);
+          if (!state.unlockedPlatforms.includes(draft.platform)) draft.platform = 'pc';
+
+          const sc = getScale(draft.scale);
+          const out = getStudioOutput();
+          const est = Math.ceil(sc.work.d / out.d) + Math.ceil(sc.work.c / out.c) + Math.ceil(sc.work.p / out.p);
+          const canStart = (state.cash - sc.cost) > BANKRUPT_LIMIT;
+
+          body.innerHTML = `
+            <div class="card-soft" style="background:var(--amber-soft); border-color:#f3c46b; font-size:12px; font-weight:700; color:#92400e;">
+              🔥 Halkın Güncel İsteği: <strong>${getPlat(state.market.hotPlatform).short}</strong> üzerinde <strong>${getGenre(state.market.hotGenre).name}</strong> (Tema: ${getTheme(state.market.hotTheme).name})
+            </div>
+
+            <div class="sec-title">1. Platform (PC veya Konsol)</div>
+            <div class="opt-grid">
+              ${availPlats.map(p => {
+                const owned = state.unlockedPlatforms.includes(p.id);
+                const hot = p.id === state.market.hotPlatform;
+                return `
+                  <button class="opt ${draft.platform === p.id ? 'sel' : ''} ${owned ? '' : 'locked'}" data-dp="${p.id}" ${owned ? '' : 'data-locked="1"'}>
+                    <strong>${p.ico} ${p.short} ${hot ? '🔥' : ''}</strong>
+                    <small>${owned ? ('Pazar %' + p.share) : ('🔒 Lisans: ' + fmt(p.license))}</small>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="sec-title">2. Tür</div>
+            <div class="opt-grid c3">
+              ${GENRES.map(g => `
+                <button class="opt ${draft.genre === g.id ? 'sel' : ''}" data-dg="${g.id}">
+                  <strong>${g.ico} ${g.name}</strong>
+                  <small>${g.id === state.market.hotGenre ? '🔥 Trend' : (getPlat(draft.platform).favGenres.includes(g.id) ? '👍 Uygun' : 'Normal')}</small>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="sec-title">3. Tema</div>
+            <div class="opt-grid">
+              ${THEMES.map(t => `
+                <button class="opt ${draft.theme === t.id ? 'sel' : ''}" data-dt="${t.id}">
+                  <strong>${t.ico} ${t.name} ${t.id === state.market.hotTheme ? '🔥' : ''}</strong>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="sec-title">4. Ölçek & Geliştirme Odağı</div>
+            <div class="opt-grid c3">
+              ${SCALES.map(s => `
+                <button class="opt ${draft.scale === s.id ? 'sel' : ''}" data-ds="${s.id}">
+                  <strong>${s.name}</strong>
+                  <small>${fmt(s.cost)}</small>
+                </button>
+              `).join('')}
+            </div>
+            <div class="opt-grid">
+              ${FOCUSES.map(f => `
+                <button class="opt ${draft.focus === f.id ? 'sel' : ''}" data-df="${f.id}">
+                  <strong>${f.name}</strong>
+                  <small>${f.desc}</small>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="card-soft">
+              <div class="row"><span>Maliyet:</span><strong>${fmt(sc.cost)}</strong></div>
+              <div class="row" style="margin-top:3px;"><span>Tahmini Süre:</span><strong>~${est} gün</strong></div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btnLaunchProj" ${canStart ? '' : 'disabled'}>
+              ${canStart ? '▶ Oyunu Geliştirmeye Başla' : 'Bütçe Yetersiz'}
+            </button>
+
+            <div class="sec-title" style="margin-top:6px;">Hızlı Nakit İçin Kısa Sözleşmeler</div>
+            ${CONTRACTS.map(c => `
+              <div class="card row">
+                <div>
+                  <strong>${c.name}</strong>
+                  <div class="muted" style="font-size:11.5px;">${c.desc} (${c.days} gün)</div>
+                </div>
+                <button class="btn btn-soft btn-sm" data-contract="${c.id}">+${fmt(c.pay)}</button>
+              </div>
+            `).join('')}
+          `;
+
+          body.querySelectorAll('[data-dp]').forEach(b => b.addEventListener('click', () => {
+            if (b.dataset.locked === '1') { openSheet('market'); return; }
+            sfx.click(); draft.platform = b.dataset.dp; renderSheet();
+          }));
+          body.querySelectorAll('[data-dg]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.genre = b.dataset.dg; renderSheet(); }));
+          body.querySelectorAll('[data-dt]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.theme = b.dataset.dt; renderSheet(); }));
+          body.querySelectorAll('[data-ds]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.scale = b.dataset.ds; renderSheet(); }));
+          body.querySelectorAll('[data-df]').forEach(b => b.addEventListener('click', () => { sfx.click(); draft.focus = b.dataset.df; renderSheet(); }));
+
+          document.getElementById('btnLaunchProj').addEventListener('click', () => {
+            if (state.cash - sc.cost <= BANKRUPT_LIMIT) return;
+            sfx.fanfare();
+            state.cash -= sc.cost;
+            state.project = {
+              platform: draft.platform, genre: draft.genre, theme: draft.theme,
+              scale: draft.scale, focus: draft.focus, phase: 'design',
+              req: { d: sc.work.d, c: sc.work.c, p: sc.work.p },
+              prog: { d: 0, c: 0, p: 0 }, qual: { d: 0, c: 0, p: 0 },
+              bugs: 0, days: 0
+            };
+            pushNews('PROJE', `${getPlat(draft.platform).short} için yeni ${getGenre(draft.genre).name} projesi başladı!`);
+            saveState(); closeSheet(); renderHUD(); renderStageTop();
+          });
+
+          body.querySelectorAll('[data-contract]').forEach(b => b.addEventListener('click', () => {
+            const c = CONTRACTS.find(x => x.id === b.dataset.contract);
+            if (!c) return;
+            sfx.click();
+            state.contract = { ...c, totalDays: c.days, daysLeft: c.days };
+            pushNews('İŞ', `Kısa sözleşme alındı: ${c.name} (${c.days} gün).`);
+            saveState(); closeSheet(); renderHUD(); renderStageTop();
+          }));
+        }
+
+        // 2. MARKET, CONSOLES & NEWS SHEET
+        else if (activeSheet === 'market') {
+          title.textContent = '📺 Piyasa, Konsollar & Haberler';
+          const hp = getPlat(state.market.hotPlatform);
+          const hg = getGenre(state.market.hotGenre);
+          const ht = getTheme(state.market.hotTheme);
+          const availPlats = PLATFORMS.filter(p => state.announcedPlatforms.includes(p.id));
+
+          body.innerHTML = `
+            <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#f3c46b;">
+              <div class="row" style="margin-bottom:5px;">
+                <strong style="color:#92400e;">🔥 Halk Şu An Ne İstiyor?</strong>
+                <span class="badge b-amber">${state.market.daysLeft} gün</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#78350f;">
+                ${hp.ico} ${hp.name} + ${hg.ico} ${hg.name} <span class="muted" style="font-weight:600;">(Tema: ${ht.ico} ${ht.name})</span>
+              </div>
+              <div style="font-size:11.5px; color:#92400e; margin-top:4px;">Bu kombinasyonu tutturursan çıkış satışların +%65'e kadar artar!</div>
+            </div>
+
+            <div class="sec-title">Konsol & Platform Lisansları</div>
+            ${availPlats.map(p => {
+              const owned = state.unlockedPlatforms.includes(p.id);
+              const retired = state.day >= p.retireDay;
+              const favTxt = p.favGenres.map(gid => getGenre(gid).name).join(', ');
+              return `
+                <div class="card">
+                  <div class="row">
+                    <div>
+                      <strong>${p.ico} ${p.name}</strong>
+                      ${p.id === state.market.hotPlatform ? '<span class="badge b-amber" style="margin-left:4px;">🔥 Trend</span>' : ''}
+                      ${retired ? '<span class="badge b-red" style="margin-left:4px;">Eski Nesil</span>' : ''}
+                      <div class="muted" style="font-size:11.5px; margin-top:2px;">Pazar payı: %${p.share} • Sevilen: <strong>${favTxt}</strong></div>
+                    </div>
+                    ${owned
+                      ? '<span class="badge b-green">Lisanslı ✓</span>'
+                      : `<button class="btn btn-primary btn-sm" data-buyplat="${p.id}" ${(state.cash < p.license || retired) ? 'disabled' : ''}>${fmt(p.license)}</button>`
+                    }
+                  </div>
+                  <div class="muted" style="font-size:11px; margin-top:5px;">${p.desc}</div>
+                </div>
+              `;
+            }).join('')}
+
+            <div class="sec-title">Son Sektör Haberleri</div>
+            ${state.news.slice(0, 10).map(n => `
+              <div class="card-soft" style="font-size:12px;">
+                <span class="badge b-gray" style="margin-right:5px;">G${n.day} • ${n.tag}</span>
+                <span>${esc(n.text)}</span>
+              </div>
+            `).join('')}
+          `;
+
+          body.querySelectorAll('[data-buyplat]').forEach(b => b.addEventListener('click', () => {
+            const p = getPlat(b.dataset.buyplat);
+            if (!p || state.unlockedPlatforms.includes(p.id) || state.cash < p.license) return;
+            sfx.fanfare();
+            state.cash -= p.license;
+            state.unlockedPlatforms.push(p.id);
+            pushNews('KONSOL', `${p.name} geliştirici lisansı alındı! Artık bu konsola oyun çıkarabilirsin.`);
+            saveState(); renderHUD(); renderSheet();
+          }));
+        }
+
+        // 3. TEAM & REQUESTS SHEET
+        else if (activeSheet === 'team') {
+          title.textContent = '👥 Ekip & Çalışan Durumu';
+          const off = getOffice();
+          const out = getStudioOutput();
+          const full = state.staff.length >= off.cap;
+
+          body.innerHTML = `
+            ${state.pendingRequest ? `
+              <div class="card" style="background:var(--amber-soft); border-color:#f59e0b;">
+                <div class="row">
+                  <div>
+                    <strong style="color:#92400e;">💬 Bekleyen İstek Var!</strong>
+                    <div style="font-size:12px; color:#78350f;">${esc(state.pendingRequest.workerName)}: ${esc(state.pendingRequest.title)}</div>
+                  </div>
+                  <button class="btn btn-amber btn-sm" id="btnGoReq">Görüntüle</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="metrics" style="grid-template-columns:repeat(3,1fr);">
+              <div class="metric"><span>Tasarım/G</span><strong class="c-purple">${out.d}</strong></div>
+              <div class="metric"><span>Kod/G</span><strong class="c-blue">${out.c}</strong></div>
+              <div class="metric"><span>Cila/G</span><strong class="c-green">${out.p}</strong></div>
+            </div>
+
+            <div class="sec-title">Ofis Ekibi (${1 + state.staff.length}/${1 + off.cap} Masa)</div>
+            ${getAllWorkers().map(w => {
+              const isF = w.uid === 'founder';
+              return `
+                <div class="card">
+                  <div class="row">
+                    <div>
+                      <strong>${esc(w.name)}</strong> <span class="badge b-blue">Sv.${w.level}</span>
+                      ${w.leaveDays > 0 ? `<span class="badge b-amber">İzinde (${w.leaveDays}g)</span>` : ''}
+                      <div class="muted" style="font-size:11.5px;">${esc(w.role)} • T+${w.d} K+${w.c} C+${w.p}${isF ? '' : ' • ' + fmt(w.sal) + '/hft'}</div>
+                    </div>
+                    ${isF ? '<span class="badge b-green">Kurucu</span>' : `<button class="btn btn-soft-red btn-sm" data-fire="${w.uid}">Çıkar</button>`}
+                  </div>
+                  <div class="mini-bar-wrap">
+                    <span class="muted" style="width:44px;">Enerji</span>
+                    <div class="mini-bar"><div style="width:${Math.round(w.energy)}%; background:#2f6fed;"></div></div>
+                    <span class="muted" style="width:40px; margin-left:6px;">Moral</span>
+                    <div class="mini-bar"><div style="width:${Math.round(w.morale)}%; background:#1f9d55;"></div></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <div class="row" style="margin-top:4px;">
+              <span class="sec-title" style="margin:0;">İşe Alım Adayları</span>
+              <button class="btn btn-soft btn-sm" id="btnRefCand" ${state.cash < 500 ? 'disabled' : ''}>↻ Yenile (500 ₺)</button>
+            </div>
+            ${full ? `<div class="card-soft" style="font-size:12px; color:#92400e; background:var(--amber-soft);">Ofis masaları dolu! Yeni kişi için Ofis sekmesinden stüdyoyu büyüt.</div>` : ''}
+            ${state.candidates.map(c => `
+              <div class="card row">
+                <div>
+                  <strong>${esc(c.name)}</strong> <span class="badge b-gray">${esc(c.role)}</span>
+                  <div class="muted" style="font-size:11.5px; margin-top:2px;">T+${c.d} K+${c.c} C+${c.p} • Maaş: ${fmt(c.sal)}/hft</div>
+                </div>
+                <button class="btn btn-primary btn-sm" data-hire="${c.uid}" ${(state.cash < c.hire || full) ? 'disabled' : ''}>${fmt(c.hire)}</button>
+              </div>
+            `).join('')}
+          `;
+
+          const goReq = document.getElementById('btnGoReq');
+          if (goReq) goReq.addEventListener('click', () => { closeSheet(); openRequestModal(); });
+
+          const ref = document.getElementById('btnRefCand');
+          if (ref) ref.addEventListener('click', () => {
+            if (state.cash < 500) return;
+            sfx.click(); state.cash -= 500;
+            state.candidates = [makeCandidate(), makeCandidate(), makeCandidate(), makeCandidate()];
+            saveState(); renderHUD(); renderSheet();
+          });
+
+          body.querySelectorAll('[data-hire]').forEach(b => b.addEventListener('click', () => {
+            const idx = state.candidates.findIndex(x => x.uid === b.dataset.hire);
+            if (idx === -1) return;
+            const c = state.candidates[idx];
+            if (state.cash < c.hire || state.staff.length >= getOffice().cap) return;
+            sfx.coin();
+            state.cash -= c.hire;
+            state.staff.push(c);
+            state.candidates.splice(idx, 1);
+            if (state.candidates.length === 0) state.candidates = [makeCandidate(), makeCandidate(), makeCandidate()];
+            syncActors();
+            pushNews('EKİP', `${c.name} (${c.role}) ekibe katıldı ve masasına yerleşti!`);
+            saveState(); renderHUD(); renderSheet();
+          }));
+
+          body.querySelectorAll('[data-fire]').forEach(b => b.addEventListener('click', () => {
+            const idx = state.staff.findIndex(x => x.uid === b.dataset.fire);
+            if (idx === -1) return;
+            sfx.click();
+            const rm = state.staff.splice(idx, 1)[0];
+            if (state.pendingRequest && state.pendingRequest.workerUid === rm.uid) state.pendingRequest = null;
+            syncActors();
+            pushNews('EKİP', rm.name + ' stüdyodan ayrıldı.');
+            saveState(); renderHUD(); renderStageTop(); renderSheet();
+          }));
+        }
+
+        // 4. OFFICE & FURNITURE SHEET
+        else if (activeSheet === 'office') {
+          title.textContent = '🪑 Ofis & Ekipmanlar';
+          const cur = getOffice();
+          const nxt = OFFICES[state.officeLv + 1] || null;
+
+          body.innerHTML = `
+            <div class="card">
+              <div class="row" style="margin-bottom:4px;">
+                <strong>🏢 ${cur.name}</strong>
+                <span class="badge b-blue">${fmt(cur.rent)}/hft kira</span>
+              </div>
+              <div class="muted" style="font-size:12px; margin-bottom:8px;">${cur.desc}</div>
+              ${nxt ? `
+                <div class="card-soft" style="background:var(--accent-soft); border-color:#93b4f8;">
+                  <div class="fw8">Sonraki Ofis: ${nxt.name}</div>
+                  <div style="font-size:11.5px; margin:3px 0 8px;">${nxt.desc} Yeni kira: ${fmt(nxt.rent)}/hft</div>
+                  <button class="btn btn-primary btn-block" id="btnUpgOff" ${state.cash < nxt.price ? 'disabled' : ''}>Taşın (${fmt(nxt.price)})</button>
+                </div>
+              ` : '<span class="badge b-green">En üst stüdyo seviyesindesin!</span>'}
+            </div>
+
+            <div class="sec-title">Ofis Mobilyaları & Ekipman (Sahneye Yerleşir)</div>
+            ${EQUIPMENT.map(eq => {
+              const owned = state.equipment.includes(eq.id);
+              return `
+                <div class="card row" style="${owned ? 'opacity:0.72;' : ''}">
+                  <div>
+                    <strong>${eq.name}</strong>
+                    <div class="muted" style="font-size:11.5px; margin-top:2px;">${eq.desc}</div>
+                  </div>
+                  ${owned
+                    ? '<span class="badge b-green">Kurulu ✓</span>'
+                    : `<button class="btn btn-primary btn-sm" data-eq="${eq.id}" ${state.cash < eq.price ? 'disabled' : ''}>${fmt(eq.price)}</button>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          `;
+
+          const upg = document.getElementById('btnUpgOff');
+          if (upg && nxt) upg.addEventListener('click', () => {
+            if (state.cash < nxt.price) return;
+            sfx.fanfare();
+            state.cash -= nxt.price;
+            state.officeLv += 1;
+            pushNews('OFİS', `Yeni stüdyoya taşınıldı: ${nxt.name}!`);
+            saveState(); renderHUD(); renderSheet();
+          });
+
+          body.querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => {
+            const eq = EQUIPMENT.find(e => e.id === b.dataset.eq);
+            if (!eq || state.equipment.includes(eq.id) || state.cash < eq.price) return;
+            sfx.coin();
+            state.cash -= eq.price;
+            state.equipment.push(eq.id);
+            pushNews('OFİS', `Ofise eklendi: ${eq.name}.`);
+            saveState(); renderHUD(); renderSheet();
+          }));
+        }
+
+        // 5. GAMES & SAVE SHEET
+        else if (activeSheet === 'games') {
+          title.textContent = '🏆 Yayınlanan Oyunlar & Kayıt';
+          const best = state.games.length ? Math.max(...state.games.map(g => g.score)).toFixed(1) : '—';
+          const tot = state.games.reduce((s, g) => s + g.totalRev, 0);
+
+          body.innerHTML = `
+            <div class="metrics" style="grid-template-columns:repeat(3,1fr);">
+              <div class="metric"><span>Oyun</span><strong>${state.games.length}</strong></div>
+              <div class="metric"><span>En İyi</span><strong class="c-green">${best}</strong></div>
+              <div class="metric"><span>Gelir</span><strong style="font-size:11.5px;">${fmt(tot)}</strong></div>
+            </div>
+
+            <div class="sec-title">Oyun Kataloğu</div>
+            ${state.games.length === 0
+              ? '<div class="card-soft muted" style="font-size:12.5px;">Henüz piyasaya sürülen oyun yok.</div>'
+              : state.games.map(g => {
+                const pl = getPlat(g.platform);
+                return `
+                  <div class="card">
+                    <div class="row">
+                      <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                        <div class="score-pill ${scoreCls(g.score)}">${g.score.toFixed(1)}</div>
+                        <div style="min-width:0;">
+                          <div class="fw8" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(g.title)}</div>
+                          <div class="muted" style="font-size:11.5px;">${pl.ico} ${pl.short} • ${getGenre(g.genre).name} • ${getTheme(g.theme).name}</div>
+                        </div>
+                      </div>
+                      <span class="badge ${g.active ? 'b-green' : 'b-gray'}">${g.active ? 'Satışta' : 'Arşiv'}</span>
+                    </div>
+                    <div class="row" style="margin-top:7px; font-size:12px;">
+                      <span class="muted">${g.active ? ('+' + fmt(g.lastRev) + '/gün') : (g.releaseDay + '. günde çıktı')}</span>
+                      <strong class="c-green">Toplam: ${fmt(g.totalRev)}</strong>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            }
+
+            <div class="sec-title" style="margin-top:6px;">Kayıt & Sıfırlama</div>
+            <div class="card">
+              <div class="muted" style="font-size:12px; margin-bottom:8px;">İlerleme otomatik olarak cihaz hafızasına (localStorage) kaydedilir.</div>
+              <button class="btn btn-soft-red btn-block" id="btnResetGame">🗑️ Stüdyoyu Sıfırla</button>
+            </div>
+          `;
+
+          document.getElementById('btnResetGame').addEventListener('click', () => {
+            if (confirm('Tüm oyunlar, ekip ve kasa sıfırlansın mı?')) resetGame();
+          });
+        }
+      }
+
       function openBankruptModal() {
         closeSheet();
         const best = state.games.length ? Math.max(...state.games.map(g => g.score)).toFixed(1) : '—';
         document.getElementById('bankruptBody').innerHTML = `
-          <div class="box">
-            <div class="row-between"><span>Süre:</span><strong>${state.day} gün</strong></div>
-            <div class="row-between" style="margin-top:4px;"><span>Yayınlanan Oyun:</span><strong>${state.games.length}</strong></div>
-            <div class="row-between" style="margin-top:4px;"><span>En İyi Puan:</span><strong>${best}</strong></div>
+          <div class="card">
+            <div class="row"><span>Geçen Süre:</span><strong>${state.day} gün</strong></div>
+            <div class="row" style="margin-top:5px;"><span>Yayınlanan Oyun:</span><strong>${state.games.length}</strong></div>
+            <div class="row" style="margin-top:5px;"><span>En İyi İnceleme:</span><strong>${best}</strong></div>
           </div>
-          <button class="px-btn primary block" id="btnBankRestart">Yeni Stüdyo Kur</button>
+          <button class="btn btn-primary btn-block" id="btnRestartB">Yeni Stüdyo Kur</button>
         `;
-        document.getElementById('btnBankRestart').addEventListener('click', resetAll);
+        document.getElementById('btnRestartB').addEventListener('click', resetGame);
         document.getElementById('bankruptSheet').classList.add('open');
       }
 
-      function resetAll() {
-        stopPlay();
+      function resetGame() {
         state = createInitialState();
+        paused = false;
+        speed = 1;
+        dayProgress = 0;
         floaters.length = 0;
+        actors.length = 0;
+        syncActors();
         saveState();
         closeSheet();
-        document.getElementById('launchSheet').classList.remove('open');
-        document.getElementById('reviewSheet').classList.remove('open');
-        document.getElementById('bankruptSheet').classList.remove('open');
+        ['eventSheet', 'launchSheet', 'reviewSheet', 'bankruptSheet'].forEach(id => document.getElementById(id).classList.remove('open'));
         renderHUD();
-        renderStageOverlay();
-        updateTimeButtons();
+        renderStageTop();
       }
 
-      // =========================================================
-      // 16-BIT PIXEL ART OFFICE RENDERER (Canvas)
-      // =========================================================
-      const canvas = document.getElementById('officeCanvas');
+      // ============================================================
+      // 2.5D ILLUSTRATED ISOMETRIC OFFICE RENDERER (HiDPI Canvas)
+      // ============================================================
+      const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
-      const CW = 240;
-      const CH = 240;
-      canvas.width = CW;
-      canvas.height = CH;
+      let W = 390, H = 480, DPR = 2;
+      let originX = 195, originY = 120, tileW = 46, tileH = 23;
 
-      function px(x, y, w, h, col) {
-        ctx.fillStyle = col;
-        ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        W = Math.max(300, rect.width);
+        H = Math.max(260, rect.height);
+        DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+
+        // Fit 8x8 isometric room cleanly inside stage
+        const maxTileW = Math.min(W / 8.6, H / 5.4);
+        tileW = Math.max(34, Math.min(58, maxTileW));
+        tileH = tileW * 0.5;
+        originX = W * 0.5;
+        originY = H * 0.5 - tileH * 3.5 + 16;
       }
 
-      function drawWindow(x, y, tick) {
-        // Frame
-        px(x, y, 36, 26, '#78350f');
-        px(x + 2, y + 2, 32, 22, '#93c5fd');
-        px(x + 2, y + 14, 32, 10, '#bfdbfe');
-        // Drifting pixel cloud
-        const cx = x + 4 + ((Math.floor(tick / 18) + x) % 24);
-        px(cx, y + 6, 8, 3, '#ffffff');
-        px(cx + 2, y + 4, 4, 2, '#ffffff');
-        // Mullions
-        px(x + 17, y + 2, 2, 22, '#78350f');
-        px(x + 2, y + 12, 32, 2, '#78350f');
-        // Sill
-        px(x - 2, y + 25, 40, 3, '#92400e');
+      function iso(gx, gy, gz) {
+        const z = gz || 0;
+        return {
+          x: originX + (gx - gy) * (tileW * 0.5),
+          y: originY + (gx + gy) * (tileH * 0.5) - z * (tileH * 1.05)
+        };
       }
 
-      function drawPlant(x, y) {
-        // Pot
-        px(x + 3, y + 10, 10, 8, '#c2410c');
-        px(x + 2, y + 8, 12, 3, '#ea580c');
-        // Leaves
-        px(x + 5, y + 2, 6, 6, '#15803d');
-        px(x + 2, y + 4, 4, 4, '#22c55e');
-        px(x + 10, y + 3, 4, 5, '#16a34a');
-        px(x + 6, y, 4, 3, '#4ade80');
+      function poly(pts, fill, stroke, lw) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
       }
 
-      function drawWhiteboard(x, y) {
-        px(x, y, 48, 26, '#475569');
-        px(x + 2, y + 2, 44, 22, '#f8fafc');
-        // Sticky notes & chart
-        px(x + 5, y + 5, 6, 6, '#fde047');
-        px(x + 13, y + 5, 6, 6, '#fca5a5');
-        px(x + 21, y + 5, 6, 6, '#93c5fd');
-        px(x + 5, y + 14, 18, 2, '#94a3b8');
-        px(x + 5, y + 18, 12, 2, '#94a3b8');
-        // Mini bar graph
-        px(x + 32, y + 16, 3, 5, '#3b82f6');
-        px(x + 36, y + 13, 3, 8, '#22c55e');
-        px(x + 40, y + 10, 3, 11, '#f59e0b');
+      // Draw a 3D isometric shaded box (gx,gy,gz -> w,d,h)
+      function isoBox(gx, gy, gz, w, d, h, topCol, leftCol, rightCol, outline) {
+        const p000 = iso(gx, gy, gz);
+        const p100 = iso(gx + w, gy, gz);
+        const p110 = iso(gx + w, gy + d, gz);
+        const p010 = iso(gx, gy + d, gz);
+
+        const p001 = iso(gx, gy, gz + h);
+        const p101 = iso(gx + w, gy, gz + h);
+        const p111 = iso(gx + w, gy + d, gz + h);
+        const p011 = iso(gx, gy + d, gz + h);
+
+        const st = outline || 'rgba(36, 33, 30, 0.28)';
+        // Left-front face (gy + d)
+        poly([p010, p110, p111, p011], leftCol, st, 0.9);
+        // Right-front face (gx + w)
+        poly([p100, p110, p111, p101], rightCol, st, 0.9);
+        // Top face
+        poly([p001, p101, p111, p011], topCol, st, 0.9);
       }
 
-      function drawCoffeeCorner(x, y, tick) {
+      function drawRoomBase(t) {
+        const S = 7.6;
+        const wallH = 3.1;
+
+        // Soft ambient drop shadow beneath the floating isometric room
+        const sh = [iso(0, 0, -0.35), iso(S, 0, -0.35), iso(S, S, -0.35), iso(0, S, -0.35)];
+        poly(sh, 'rgba(36, 30, 22, 0.16)');
+
+        // Room base slab thickness
+        isoBox(0, 0, -0.28, S, S, 0.28, '#d9b98b', '#b89468', '#9c7a52', 'rgba(36,30,22,0.35)');
+
+        // Wooden plank floor tiles
+        for (let x = 0; x < 7.5; x += 0.95) {
+          for (let y = 0; y < 7.5; y += 0.95) {
+            const w = Math.min(0.95, S - x);
+            const d = Math.min(0.95, S - y);
+            const alt = (Math.floor(x * 1.1) + Math.floor(y * 1.1)) % 2 === 0;
+            const col = state.officeLv >= 2
+              ? (alt ? '#e5caa1' : '#dec094')
+              : (alt ? '#dfbe90' : '#d6b382');
+            poly([iso(x, y, 0), iso(x + w, y, 0), iso(x + w, y + d, 0), iso(x, y + d, 0)], col, 'rgba(130, 92, 48, 0.16)', 0.7);
+          }
+        }
+
+        // Back-Left Wall (gx = 0, gy = 0..S)
+        const wL = state.officeLv === 0 ? '#f7f0e4' : (state.officeLv === 1 ? '#eef4fb' : '#faf5e4');
+        const wR = state.officeLv === 0 ? '#ece2d1' : (state.officeLv === 1 ? '#e2ecf7' : '#f0e9d2');
+        poly([iso(0, 0, 0), iso(0, S, 0), iso(0, S, wallH), iso(0, 0, wallH)], wL, '#8d7b68', 1.2);
+        // Wainscoting left
+        poly([iso(0, 0, 0), iso(0, S, 0), iso(0, S, 0.75), iso(0, 0, 0.75)], '#d9cbb6', 'rgba(90,75,60,0.25)', 0.8);
+
+        // Back-Right Wall (gy = 0, gx = 0..S)
+        poly([iso(0, 0, 0), iso(S, 0, 0), iso(S, 0, wallH), iso(0, 0, wallH)], wR, '#8d7b68', 1.2);
+        // Wainscoting right
+        poly([iso(0, 0, 0), iso(S, 0, 0), iso(S, 0, 0.75), iso(0, 0, 0.75)], '#cbbba3', 'rgba(90,75,60,0.25)', 0.8);
+
+        // Wall top trims
+        isoBox(-0.18, -0.18, wallH, 0.18, S + 0.18, 0.16, '#c9b8a0', '#a6947c', '#8f7d67');
+        isoBox(-0.18, -0.18, wallH, S + 0.18, 0.18, 0.16, '#c9b8a0', '#a6947c', '#8f7d67');
+
+        // Sunlit Windows on Left Wall
+        const winPositions = state.officeLv >= 1 ? [1.2, 4.1] : [1.8];
+        winPositions.forEach(wy => {
+          // Outer frame
+          poly([iso(0.02, wy, 1.05), iso(0.02, wy + 2.0, 1.05), iso(0.02, wy + 2.0, 2.55), iso(0.02, wy, 2.55)], '#8c6239', '#5a3d22', 1.1);
+          // Sky gradient glass
+          const gTop = iso(0.03, wy + 0.12, 2.43);
+          const gBot = iso(0.03, wy + 1.88, 1.17);
+          const skyGrad = ctx.createLinearGradient(gTop.x, gTop.y, gBot.x, gBot.y);
+          skyGrad.addColorStop(0, '#7dd3fc');
+          skyGrad.addColorStop(1, '#e0f2fe');
+          poly([iso(0.03, wy + 0.12, 1.17), iso(0.03, wy + 1.88, 1.17), iso(0.03, wy + 1.88, 2.43), iso(0.03, wy + 0.12, 2.43)], skyGrad);
+          // Crossbars
+          ctx.strokeStyle = '#8c6239'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          let a = iso(0.03, wy + 1.0, 1.17), b = iso(0.03, wy + 1.0, 2.43);
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          a = iso(0.03, wy + 0.12, 1.8); b = iso(0.03, wy + 1.88, 1.8);
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          // Warm Diagonal Sunlight Beam onto the Floor!
+          poly(
+            [iso(0.05, wy + 0.1, 0.02), iso(0.05, wy + 1.9, 0.02), iso(2.5, wy + 2.5, 0.02), iso(2.5, wy + 0.7, 0.02)],
+            'rgba(255, 249, 214, 0.24)'
+          );
+        });
+
+        // Whiteboard on Right Wall (with sticky notes & progress bars)
+        poly([iso(2.4, 0.02, 1.15), iso(5.1, 0.02, 1.15), iso(5.1, 0.02, 2.5), iso(2.4, 0.02, 2.5)], '#64748b', '#334155', 1);
+        poly([iso(2.5, 0.03, 1.25), iso(5.0, 0.03, 1.25), iso(5.0, 0.03, 2.4), iso(2.5, 0.03, 2.4)], '#ffffff');
+        // Sticky notes
+        const notes = ['#fde047', '#fda4af', '#93c5fd', '#86efac'];
+        notes.forEach((nc, i) => {
+          const nx = 2.7 + i * 0.42;
+          poly([iso(nx, 0.04, 1.95), iso(nx + 0.3, 0.04, 1.95), iso(nx + 0.3, 0.04, 2.25), iso(nx, 0.04, 2.25)], nc);
+        });
+        // Mini trend line on whiteboard
+        ctx.strokeStyle = '#2f6fed'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        [0, 1, 2, 3].forEach((k, idx) => {
+          const pt = iso(2.8 + k * 0.65, 0.04, 1.45 + (k % 2 === 0 ? 0.1 : 0.32));
+          if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        // Retro Game Poster on Right Wall
+        poly([iso(0.65, 0.02, 1.3), iso(1.75, 0.02, 1.3), iso(1.75, 0.02, 2.5), iso(0.65, 0.02, 2.5)], '#1e293b', '#0f172a', 1);
+        poly([iso(0.75, 0.03, 1.4), iso(1.65, 0.03, 1.4), iso(1.65, 0.03, 2.4), iso(0.75, 0.03, 2.4)], '#3b82f6');
+        poly([iso(0.95, 0.04, 1.65), iso(1.45, 0.04, 1.65), iso(1.2, 0.04, 2.2)], '#facc15');
+
+        // Wall Clock
+        const clk = iso(5.65, 0.04, 2.1);
+        ctx.beginPath();
+        ctx.arc(clk.x, clk.y, tileW * 0.16, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffdf9'; ctx.fill();
+        ctx.strokeStyle = '#5a3d22'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(clk.x, clk.y);
+        ctx.lineTo(clk.x + Math.cos(t * 0.6) * tileW * 0.1, clk.y + Math.sin(t * 0.6) * tileW * 0.1);
+        ctx.strokeStyle = '#24211e'; ctx.lineWidth = 1.3; ctx.stroke();
+
+        // Cozy Woven Rug in lower-left Lounge Area
+        poly([iso(0.8, 5.75, 0.015), iso(3.9, 5.75, 0.015), iso(3.9, 7.25, 0.015), iso(0.8, 7.25, 0.015)], '#e07a5f', '#b5563d', 1);
+        poly([iso(1.05, 5.95, 0.02), iso(3.65, 5.95, 0.02), iso(3.65, 7.05, 0.02), iso(1.05, 7.05, 0.02)], '#f4f1de');
+        poly([iso(1.3, 6.15, 0.022), iso(3.4, 6.15, 0.022), iso(3.4, 6.85, 0.022), iso(1.3, 6.85, 0.022)], '#81b29a');
+      }
+
+      // Draw Potted Plant
+      function drawPlant(gx, gy) {
+        // Pot shadow
+        const sh = iso(gx + 0.25, gy + 0.25, 0.02);
+        ctx.fillStyle = 'rgba(36,30,22,0.18)';
+        ctx.beginPath(); ctx.ellipse(sh.x, sh.y, tileW * 0.22, tileH * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+        // Terracotta pot
+        isoBox(gx, gy, 0, 0.5, 0.5, 0.45, '#d97742', '#c25e2c', '#a1491d');
+        // Shaded foliage clusters
+        const leaves = [
+          { dx: 0.25, dy: 0.25, dz: 0.72, r: 0.22, c: '#15803d' },
+          { dx: 0.08, dy: 0.28, dz: 0.65, r: 0.17, c: '#22c55e' },
+          { dx: 0.42, dy: 0.22, dz: 0.66, r: 0.17, c: '#16a34a' },
+          { dx: 0.26, dy: 0.24, dz: 0.94, r: 0.16, c: '#4ade80' }
+        ];
+        leaves.forEach(l => {
+          const p = iso(gx + l.dx, gy + l.dy, l.dz);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, tileW * l.r, 0, Math.PI * 2);
+          ctx.fillStyle = l.c; ctx.fill();
+          ctx.strokeStyle = 'rgba(20,60,30,0.28)'; ctx.lineWidth = 0.8; ctx.stroke();
+        });
+      }
+
+      // Coffee Station (upgrades to full Espresso Bar)
+      function drawCoffeeStation(t) {
+        const gx = 6.3, gy = 0.25;
+        const hasEsp = state.equipment.includes('espresso');
         // Counter
-        px(x, y + 10, 26, 16, '#92400e');
-        px(x, y + 8, 26, 4, '#d97706');
-        // Espresso machine
-        px(x + 3, y + 1, 11, 9, '#334155');
-        px(x + 5, y + 3, 7, 4, '#94a3b8');
-        px(x + 11, y + 2, 2, 2, '#ef4444');
-        // Mug
-        px(x + 17, y + 5, 5, 4, '#ffffff');
-        // Steam
-        const st = Math.floor(tick / 12) % 3;
-        px(x + 18, y + 2 - st, 2, 2, 'rgba(255,255,255,0.75)');
-      }
-
-      function drawArcade(x, y, tick) {
-        px(x, y, 18, 28, '#312e81');
-        px(x + 2, y + 2, 14, 4, '#f59e0b');
-        const scrCol = (Math.floor(tick / 15) % 2 === 0) ? '#38bdf8' : '#a855f7';
-        px(x + 3, y + 7, 12, 9, scrCol);
-        px(x + 5, y + 9, 3, 3, '#fde047');
-        px(x + 2, y + 17, 14, 4, '#1e1b4b');
-        px(x + 5, y + 18, 2, 2, '#ef4444');
-        px(x + 10, y + 18, 2, 2, '#22c55e');
-      }
-
-      function drawServerRack(x, y, tick) {
-        px(x, y, 16, 26, '#1e293b');
-        px(x + 2, y + 2, 12, 22, '#334155');
-        for (let i = 0; i < 4; i++) {
-          px(x + 3, y + 4 + i * 5, 10, 3, '#0f172a');
-          const blink = ((Math.floor(tick / 10) + i) % 3) === 0;
-          px(x + 10, y + 5 + i * 5, 2, 1, blink ? '#22c55e' : '#38bdf8');
+        isoBox(gx, gy, 0, 1.05, 0.75, 0.82, '#c89b6d', '#9e7045', '#7d5530');
+        if (hasEsp) {
+          // Gleaming Espresso Machine
+          isoBox(gx + 0.15, gy + 0.12, 0.82, 0.52, 0.42, 0.52, '#64748b', '#475569', '#334155');
+          isoBox(gx + 0.22, gy + 0.46, 1.15, 0.36, 0.1, 0.14, '#ef4444', '#dc2626', '#b91c1c');
+        } else {
+          // Simple kettle
+          isoBox(gx + 0.22, gy + 0.2, 0.82, 0.32, 0.3, 0.34, '#e2e8f0', '#cbd5e1', '#94a3b8');
         }
+        // Mug + rising steam
+        isoBox(gx + 0.75, gy + 0.25, 0.82, 0.16, 0.16, 0.18, '#ffffff', '#e2e8f0', '#cbd5e1');
+        const st = iso(gx + 0.82, gy + 0.32, 1.15 + ((t * 0.45) % 0.45));
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.beginPath(); ctx.arc(st.x, st.y, 2.5, 0, Math.PI * 2); ctx.fill();
       }
 
-      function drawAudioCorner(x, y, tick) {
-        // Studio speaker
-        px(x, y + 4, 10, 16, '#1e293b');
-        px(x + 2, y + 6, 6, 5, '#475569');
-        px(x + 2, y + 13, 6, 5, '#f59e0b');
-        // Music note pulse
-        if (Math.floor(tick / 20) % 2 === 0) {
-          px(x + 12, y + 2, 3, 2, '#7c3aed');
-          px(x + 12, y + 4, 1, 4, '#7c3aed');
-        }
+      // Cozy Sofa (when unlocked)
+      function drawSofa() {
+        if (!state.equipment.includes('sofa')) return;
+        const gx = 1.4, gy = 6.3;
+        // Shadow
+        poly([iso(gx - 0.1, gy - 0.1, 0.02), iso(gx + 1.8, gy - 0.1, 0.02), iso(gx + 1.8, gy + 0.85, 0.02), iso(gx - 0.1, gy + 0.85, 0.02)], 'rgba(36,30,22,0.16)');
+        // Base & Seat
+        isoBox(gx, gy, 0.05, 1.7, 0.75, 0.36, '#e07a5f', '#c96248', '#b04e36');
+        // Backrest (on far side gy + 0.55)
+        isoBox(gx, gy + 0.52, 0.35, 1.7, 0.24, 0.48, '#e68c74', '#c96248', '#b04e36');
+        // Armrests
+        isoBox(gx, gy, 0.35, 0.22, 0.75, 0.26, '#e68c74', '#c96248', '#b04e36');
+        isoBox(gx + 1.48, gy, 0.35, 0.22, 0.75, 0.26, '#e68c74', '#c96248', '#b04e36');
+        // Cushion pillow
+        isoBox(gx + 0.28, gy + 0.32, 0.41, 0.34, 0.2, 0.22, '#fef08a', '#facc15', '#eab308');
       }
 
-      function drawDeskAndWorker(slot, worker, isActiveProj, hasErgo, hasDualMon, tick, idx) {
-        const x = slot.x;
-        const y = slot.y;
+      // Arcade Machine (when unlocked)
+      function drawArcade(t) {
+        if (!state.equipment.includes('arcade')) return;
+        const gx = 6.55, gy = 5.65;
+        isoBox(gx, gy, 0, 0.75, 0.75, 1.48, '#4338ca', '#3730a3', '#312e81');
+        // Marquee
+        isoBox(gx - 0.04, gy + 0.08, 1.28, 0.1, 0.58, 0.18, '#fbbf24', '#f59e0b', '#d97706');
+        // Glowing screen
+        const scrCol = Math.floor(t * 2.5) % 2 === 0 ? '#38bdf8' : '#a855f7';
+        poly([iso(gx - 0.01, gy + 0.12, 0.75), iso(gx - 0.01, gy + 0.62, 0.75), iso(gx - 0.01, gy + 0.62, 1.2), iso(gx - 0.01, gy + 0.12, 1.2)], scrCol);
+      }
 
-        // Desk shadow
-        px(x - 2, y + 18, 42, 6, 'rgba(30,41,59,0.14)');
+      // Isometric Desk + Monitors + Chair
+      function drawDesk(slot, idx, t) {
+        const gx = slot.gx - 0.65;
+        const gy = slot.gy - 0.4;
+        const hasDual = state.equipment.includes('monitors');
+        const hasErgo = state.equipment.includes('ergo');
+        const isActive = !!(state.project || state.contract);
 
-        // Desk top & legs
-        px(x, y, 38, 15, '#d9a066');
-        px(x, y + 13, 38, 3, '#b47b44');
-        px(x + 2, y + 16, 3, 7, '#78350f');
-        px(x + 33, y + 16, 3, 7, '#78350f');
+        // Desk Floor Shadow
+        poly([iso(gx - 0.08, gy - 0.06, 0.02), iso(gx + 1.38, gy - 0.06, 0.02), iso(gx + 1.38, gy + 0.82, 0.02), iso(gx - 0.08, gy + 0.82, 0.02)], 'rgba(36, 30, 22, 0.15)');
+
+        // Legs
+        isoBox(gx + 0.05, gy + 0.05, 0, 0.1, 0.1, 0.64, '#64748b', '#475569', '#334155');
+        isoBox(gx + 1.15, gy + 0.05, 0, 0.1, 0.1, 0.64, '#64748b', '#475569', '#334155');
+        isoBox(gx + 0.05, gy + 0.62, 0, 0.1, 0.1, 0.64, '#64748b', '#475569', '#334155');
+        isoBox(gx + 1.15, gy + 0.62, 0, 0.1, 0.1, 0.64, '#64748b', '#475569', '#334155');
+
+        // Oak Desk Top
+        isoBox(gx, gy, 0.62, 1.3, 0.76, 0.11, '#eab676', '#cfa064', '#b5844a');
 
         // Monitor 1
-        const glow = isActiveProj
-          ? (state.project.phase === 'design' ? '#c084fc' : (state.project.phase === 'code' ? '#38bdf8' : '#4ade80'))
-          : '#cbd5e1';
-        px(x + 11, y - 6, 15, 11, '#1e293b');
-        px(x + 12, y - 5, 13, 8, glow);
-        if (isActiveProj) {
-          // Animated code lines on screen
-          const lOff = (Math.floor(tick / 8) + idx) % 3;
-          px(x + 14, y - 3 + lOff, 7, 1, '#ffffff');
-          px(x + 14, y - 1, 5, 1, '#1e293b');
+        const glow = !isActive ? '#cbd5e1' : (
+          state.project
+            ? (state.project.phase === 'design' ? '#c084fc' : (state.project.phase === 'code' ? '#38bdf8' : '#4ade80'))
+            : '#fbbf24'
+        );
+        // Stand
+        isoBox(gx + 0.48, gy + 0.14, 0.73, 0.16, 0.14, 0.14, '#475569', '#334155', '#1e293b');
+        // Screen body
+        isoBox(gx + 0.28, gy + 0.1, 0.86, 0.56, 0.1, 0.42, '#334155', '#1e293b', '#0f172a');
+        // Glowing display panel facing worker (gy + 0.2)
+        poly([iso(gx + 0.32, gy + 0.21, 0.90), iso(gx + 0.80, gy + 0.21, 0.90), iso(gx + 0.80, gy + 0.21, 1.24), iso(gx + 0.32, gy + 0.21, 1.24)], glow);
+        if (isActive) {
+          // Animated code/design bars inside screen
+          const barZ = 1.0 + ((Math.floor(t * 4) + idx) % 3) * 0.07;
+          poly([iso(gx + 0.36, gy + 0.22, barZ), iso(gx + 0.68, gy + 0.22, barZ), iso(gx + 0.68, gy + 0.22, barZ + 0.04), iso(gx + 0.36, gy + 0.22, barZ + 0.04)], '#ffffff');
         }
-        px(x + 17, y + 5, 3, 2, '#334155');
 
         // Dual Monitor if unlocked
-        if (hasDualMon) {
-          px(x + 27, y - 4, 9, 9, '#1e293b');
-          px(x + 28, y - 3, 7, 6, glow);
-          px(x + 30, y + 5, 3, 2, '#334155');
+        if (hasDual) {
+          isoBox(gx + 0.86, gy + 0.14, 0.86, 0.36, 0.1, 0.36, '#334155', '#1e293b', '#0f172a');
+          poly([iso(gx + 0.89, gy + 0.25, 0.90), iso(gx + 1.19, gy + 0.25, 0.90), iso(gx + 1.19, gy + 0.25, 1.19), iso(gx + 0.89, gy + 0.25, 1.19)], glow);
         }
 
-        // Keyboard
-        px(x + 13, y + 8, 11, 3, '#475569');
+        // Keyboard + Mug
+        isoBox(gx + 0.34, gy + 0.42, 0.73, 0.44, 0.18, 0.04, '#475569', '#334155', '#1e293b');
+        isoBox(gx + 0.96, gy + 0.46, 0.73, 0.13, 0.13, 0.14, '#fff', '#e2e8f0', '#cbd5e1');
 
-        // Chair
-        const chairCol = hasErgo ? '#2563eb' : '#64748b';
-        const chairDark = hasErgo ? '#1d4ed8' : '#475569';
-        px(x + 12, y + 20, 14, 10, chairDark);
-        px(x + 13, y + 18, 12, 8, chairCol);
+        // Chair behind desk
+        const cTop = hasErgo ? '#3b82f6' : '#64748b';
+        const cSide = hasErgo ? '#2563eb' : '#475569';
+        const cDark = hasErgo ? '#1d4ed8' : '#334155';
+        isoBox(slot.seatX - 0.24, slot.seatY - 0.2, 0.22, 0.48, 0.44, 0.12, cTop, cSide, cDark);
+        // Chair post
+        isoBox(slot.seatX - 0.06, slot.seatY - 0.04, 0, 0.12, 0.12, 0.22, '#334155', '#1e293b', '#0f172a');
+        // Backrest
+        isoBox(slot.seatX - 0.24, slot.seatY + 0.16, 0.32, 0.48, 0.1, 0.52, cTop, cSide, cDark);
+      }
 
-        // Worker character!
-        if (worker) {
-          const typing = isActiveProj && ((Math.floor(tick / 6) + idx) % 2 === 0);
-          const bob = typing ? 1 : 0;
+      // Illustrated Character (walking or seated)
+      function drawCharacter(actor, worker, t) {
+        if (actor.hidden) return;
+        const p = iso(actor.gx, actor.gy, 0);
+        const s = tileW / 46; // scale factor
+        const seated = actor.state === 'work' || actor.state === 'sofa';
+        const walking = Math.hypot(actor.tx - actor.gx, actor.ty - actor.gy) > 0.06;
+        const typing = actor.state === 'work' && !!(state.project || state.contract);
 
-          // Torso / Shirt
-          px(x + 13, y + 14 + bob, 12, 9, worker.shirt);
-          // Arms reaching keyboard
-          px(x + 11, y + 11 + (typing ? 0 : 1), 3, 5, worker.shirt);
-          px(x + 24, y + 11 + (typing ? 1 : 0), 3, 5, worker.shirt);
-          // Hands
-          px(x + 12, y + 9 + (typing ? 0 : 1), 2, 2, '#fdba74');
-          px(x + 24, y + 9 + (typing ? 1 : 0), 2, 2, '#fdba74');
-          // Head
-          px(x + 14, y + 6 + bob, 10, 8, '#fdba74');
-          // Hair
-          px(x + 14, y + 4 + bob, 10, 4, worker.hair);
-          px(x + 13, y + 6 + bob, 2, 4, worker.hair);
-          px(x + 23, y + 6 + bob, 2, 4, worker.hair);
-          // Headphones on founder or senior
-          if (idx === 0) {
-            px(x + 12, y + 7 + bob, 2, 4, '#ef4444');
-            px(x + 24, y + 7 + bob, 2, 4, '#ef4444');
-          }
+        const bounce = walking ? Math.abs(Math.sin(actor.walkPhase)) * 3.5 * s : (typing ? Math.sin(actor.walkPhase * 1.4) * 1.1 * s : 0);
+        const seatLift = seated ? 4 * s : 0;
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(36, 30, 22, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + 1 * s, 9 * s, 4.5 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const baseY = p.y - seatLift - bounce;
+
+        // Legs
+        const stride = walking ? Math.sin(actor.walkPhase) * 3.5 * s : 0;
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.roundRect(p.x - 5 * s, baseY - 10 * s + stride, 4.2 * s, 10 * s, 2 * s);
+        ctx.roundRect(p.x + 1 * s, baseY - 10 * s - stride, 4.2 * s, 10 * s, 2 * s);
+        ctx.fill();
+
+        // Torso / Shirt (rounded illustrated silhouette with highlight)
+        ctx.fillStyle = worker.shirt;
+        ctx.strokeStyle = 'rgba(24,20,16,0.35)';
+        ctx.lineWidth = 1.1 * s;
+        ctx.beginPath();
+        ctx.roundRect(p.x - 7.5 * s, baseY - 23 * s, 15 * s, 14.5 * s, 4.5 * s);
+        ctx.fill();
+        ctx.stroke();
+
+        // Collar highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.beginPath();
+        ctx.roundRect(p.x - 4 * s, baseY - 22 * s, 8 * s, 3 * s, 1.5 * s);
+        ctx.fill();
+
+        // Arms
+        const armSwing = walking ? Math.sin(actor.walkPhase) * 3 * s : (typing ? Math.sin(actor.walkPhase * 2) * 1.8 * s : 0);
+        ctx.fillStyle = worker.shirt;
+        ctx.beginPath();
+        ctx.roundRect(p.x - 10 * s, baseY - 21 * s - armSwing, 3.6 * s, 9.5 * s, 2 * s);
+        ctx.roundRect(p.x + 6.4 * s, baseY - 21 * s + armSwing, 3.6 * s, 9.5 * s, 2 * s);
+        ctx.fill();
+
+        // Head
+        const headY = baseY - 30.5 * s;
+        ctx.fillStyle = worker.skin;
+        ctx.strokeStyle = 'rgba(24,20,16,0.32)';
+        ctx.lineWidth = 1.1 * s;
+        ctx.beginPath();
+        ctx.arc(p.x, headY, 7.6 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Hair cap
+        ctx.fillStyle = worker.hair;
+        ctx.beginPath();
+        ctx.arc(p.x, headY - 1.5 * s, 7.9 * s, Math.PI * 0.92, Math.PI * 2.08);
+        ctx.lineTo(p.x + 7.5 * s, headY - 1 * s);
+        ctx.quadraticCurveTo(p.x, headY - 4.5 * s, p.x - 7.5 * s, headY - 1 * s);
+        ctx.closePath();
+        ctx.fill();
+
+        // Expressive Eyes (blink occasionally)
+        if (actor.blinkTimer > 0) {
+          ctx.fillStyle = '#1f2937';
+          ctx.beginPath();
+          ctx.arc(p.x - 2.6 * s, headY + 0.8 * s, 1.1 * s, 0, Math.PI * 2);
+          ctx.arc(p.x + 2.6 * s, headY + 0.8 * s, 1.1 * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Glasses or Founder Headset
+        if (worker.uid === 'founder') {
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 1.6 * s;
+          ctx.beginPath();
+          ctx.arc(p.x, headY - 1 * s, 8.6 * s, Math.PI * 1.05, Math.PI * 1.95);
+          ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(p.x - 9.4 * s, headY - 2 * s, 2.4 * s, 4.5 * s);
+          ctx.fillRect(p.x + 7.0 * s, headY - 2 * s, 2.4 * s, 4.5 * s);
+        } else if (worker.glasses) {
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 0.9 * s;
+          ctx.strokeRect(p.x - 4.5 * s, headY - 0.8 * s, 3.6 * s, 2.8 * s);
+          ctx.strokeRect(p.x + 0.9 * s, headY - 0.8 * s, 3.6 * s, 2.8 * s);
+        }
+
+        // Request Exclamation Badge (!) above worker if they have a pending request!
+        const hasReq = state.pendingRequest && state.pendingRequest.workerUid === worker.uid;
+        if (hasReq) {
+          const by = headY - 17 * s + Math.sin(t * 6) * 2.5 * s;
+          ctx.fillStyle = '#f59e0b';
+          ctx.strokeStyle = '#fffdf9';
+          ctx.lineWidth = 2 * s;
+          ctx.beginPath();
+          ctx.arc(p.x, by, 8.5 * s, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `900 ${Math.round(11 * s)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('!', p.x, by + 0.5 * s);
+        } else if (actor.speechTimer > 0 && actor.speech) {
+          // Cute speech bubble
+          ctx.font = `700 ${Math.round(9.5 * s)}px sans-serif`;
+          const tw = ctx.measureText(actor.speech).width + 12 * s;
+          const bx = p.x - tw / 2;
+          const by = headY - 24 * s;
+          ctx.fillStyle = 'rgba(255,253,249,0.95)';
+          ctx.strokeStyle = '#c6b8a3';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 15 * s, 6 * s);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#24211e';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(actor.speech, p.x, by + 7.5 * s);
+        } else if (worker.energy < 35) {
+          // Low energy indicator
+          ctx.font = `${Math.round(11 * s)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('💤', p.x, headY - 12 * s);
         }
       }
 
-      function drawOffice() {
-        animTick++;
+      // Office Cat ("Pati")
+      function drawCat() {
+        const p = iso(cat.gx, cat.gy, 0);
+        const s = tileW / 46;
+        // Shadow
+        ctx.fillStyle = 'rgba(36,30,22,0.18)';
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, 6.5 * s, 3 * s, 0, 0, Math.PI * 2); ctx.fill();
+        // Tail wagging
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 2 * s;
+        ctx.beginPath();
+        ctx.moveTo(p.x - 4 * s, p.y - 3 * s);
+        ctx.quadraticCurveTo(p.x - 9 * s, p.y - 8 * s + Math.sin(cat.phase * 1.4) * 2 * s, p.x - 6 * s, p.y - 10 * s);
+        ctx.stroke();
+        // Body
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.ellipse(p.x, p.y - 3.5 * s, 5.5 * s, 3.8 * s, 0, 0, Math.PI * 2); ctx.fill();
+        // Head + ears
+        ctx.beginPath(); ctx.arc(p.x + 4 * s, p.y - 6.5 * s, 3.5 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(p.x + 2 * s, p.y - 9 * s); ctx.lineTo(p.x + 3 * s, p.y - 12 * s); ctx.lineTo(p.x + 4.5 * s, p.y - 9.5 * s);
+        ctx.moveTo(p.x + 4.5 * s, p.y - 9.5 * s); ctx.lineTo(p.x + 6 * s, p.y - 12 * s); ctx.lineTo(p.x + 6.8 * s, p.y - 9 * s);
+        ctx.fill();
+      }
 
-        // 1. Back Wall
-        const wallCol = state.officeLv === 0 ? '#f5efe6' : (state.officeLv === 1 ? '#eff6ff' : '#fefce8');
-        px(0, 0, CW, 62, wallCol);
-        // Baseboard / Wainscoting
-        px(0, 50, CW, 12, '#e2d5c3');
-        px(0, 60, CW, 2, '#94a3b8');
+      function renderScene(t) {
+        ctx.save();
+        ctx.scale(DPR, DPR);
+        ctx.clearRect(0, 0, W, H);
 
-        // 2. Wooden Parquet Floor
-        px(0, 62, CW, CH - 62, '#e8cfa6');
-        ctx.fillStyle = '#dec194';
-        for (let y = 62; y < CH; y += 10) {
-          ctx.fillRect(0, y, CW, 1);
-          const off = (y % 20 === 0) ? 0 : 14;
-          for (let x = off; x < CW; x += 28) {
-            ctx.fillRect(x, y, 1, 10);
-          }
+        // 1. Isometric Room Floor, Walls, Windows & Sunlight
+        drawRoomBase(t);
+
+        // 2. Depth-sorted entities (Painters Algorithm: lower gx + gy draws first)
+        const drawables = [];
+
+        // Decorative plants
+        drawables.push({ depth: 0.9, fn: () => drawPlant(0.3, 0.35) });
+        drawables.push({ depth: 7.4, fn: () => drawPlant(0.3, 6.8) });
+
+        // Coffee Station, Sofa, Arcade
+        drawables.push({ depth: 6.9, fn: () => drawCoffeeStation(t) });
+        drawables.push({ depth: 8.2, fn: () => drawSofa() });
+        drawables.push({ depth: 12.6, fn: () => drawArcade(t) });
+
+        // Active Desks based on office capacity
+        const deskCount = Math.min(1 + getOffice().cap, DESK_SLOTS.length);
+        for (let i = 0; i < deskCount; i++) {
+          const sl = DESK_SLOTS[i];
+          drawables.push({ depth: sl.gx + sl.gy, fn: () => drawDesk(sl, i, t) });
         }
 
-        // Cozy Rug in center
-        px(76, 134, 88, 22, '#fca5a5');
-        px(79, 137, 82, 16, '#fef2f2');
-        px(83, 140, 74, 10, '#f87171');
+        // Living Workers
+        const workers = getAllWorkers();
+        actors.forEach(a => {
+          const w = workers.find(x => x.uid === a.uid);
+          if (w) drawables.push({ depth: a.gx + a.gy + 0.05, fn: () => drawCharacter(a, w, t) });
+        });
 
-        // 3. Wall Decorations
-        drawWindow(14, 24, animTick);
-        drawWhiteboard(96, 24);
-        if (state.officeLv >= 1) {
-          drawWindow(190, 24, animTick + 10);
-        } else {
-          // Small framed poster
-          px(196, 28, 20, 18, '#1e293b');
-          px(198, 30, 16, 14, '#38bdf8');
-          px(202, 34, 8, 6, '#fde047');
-        }
+        // Office Cat
+        drawables.push({ depth: cat.gx + cat.gy, fn: () => drawCat() });
 
-        // 4. Equipment Props
-        drawPlant(6, 52);
-        if (state.equipment.includes('coffee')) {
-          drawCoffeeCorner(4, 204, animTick);
-        }
-        if (state.equipment.includes('qa_lab')) {
-          drawArcade(218, 198, animTick);
-        }
-        if (state.equipment.includes('engine')) {
-          drawServerRack(64, 38, animTick);
-        }
-        if (state.equipment.includes('audio')) {
-          drawAudioCorner(162, 42, animTick);
-        }
+        drawables.sort((a, b) => a.depth - b.depth);
+        drawables.forEach(d => d.fn());
 
-        // 5. Desks & Workers
-        const maxDesks = 1 + getOffice().cap; // 3, 5, or 6 desks
-        const hasErgo = state.equipment.includes('desk');
-        const hasDual = state.equipment.includes('monitors');
-        const isActive = !!state.project;
+        // 3. Soft floating dust motes in window sunlight
+        ctx.fillStyle = 'rgba(255, 250, 225, 0.55)';
+        dustMotes.forEach(m => {
+          const mx = (m.x * W + Math.sin(t * m.s + m.y * 10) * 14) % W;
+          const my = ((m.y * H - t * 6 * m.s) % H + H) % H;
+          ctx.beginPath(); ctx.arc(mx, my, m.r, 0, Math.PI * 2); ctx.fill();
+        });
 
-        const founder = { name: 'Sen', shirt: '#2563eb', hair: '#1e293b' };
-        const workers = [founder, ...state.staff];
-
-        for (let i = 0; i < Math.min(maxDesks, DESK_SLOTS.length); i++) {
-          drawDeskAndWorker(DESK_SLOTS[i], workers[i] || null, isActive, hasErgo, hasDual, animTick, i);
-        }
-
-        // 6. Floating Pixel Popups (+Kod, +Tasarım, +450 ₺)
-        ctx.font = 'bold 9px monospace';
+        // 4. Floating Popups (+Kod, +Tasarım, +₺)
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         for (let i = floaters.length - 1; i >= 0; i--) {
           const f = floaters[i];
-          f.y -= 0.35;
-          f.life -= 1;
-          if (f.life <= 0) {
-            floaters.splice(i, 1);
-            continue;
-          }
-          const alpha = Math.min(1, f.life / 16);
+          const p = iso(f.gx, f.gy, f.gz);
+          const alpha = Math.min(1, f.life / 0.45);
           ctx.globalAlpha = alpha;
-          // Crisp white pill behind text
-          const tw = ctx.measureText(f.text).width + 8;
-          px(f.x - tw / 2, f.y - 8, tw, 11, '#1e293b');
-          px(f.x - tw / 2 + 1, f.y - 7, tw - 2, 9, '#fffdf8');
+          ctx.font = '800 11.5px -apple-system, sans-serif';
+          const tw = ctx.measureText(f.text).width + 14;
+          ctx.fillStyle = 'rgba(255, 253, 249, 0.94)';
+          ctx.strokeStyle = 'rgba(198, 184, 163, 0.9)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(p.x - tw / 2, p.y - 10, tw, 20, 9);
+          ctx.fill(); ctx.stroke();
           ctx.fillStyle = f.color;
-          ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
+          ctx.fillText(f.text, p.x, p.y + 0.5);
           ctx.globalAlpha = 1;
         }
 
-        requestAnimationFrame(drawOffice);
+        ctx.restore();
       }
 
-      // --- INIT & EVENTS ---
+      // Tap directly on workers or cat in the isometric office!
+      function onCanvasTap(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+
+        // Check workers first
+        const workers = getAllWorkers();
+        for (const a of actors) {
+          if (a.hidden) continue;
+          const p = iso(a.gx, a.gy, 0.8);
+          if (Math.hypot(cx - p.x, cy - p.y) < 34) {
+            const w = workers.find(x => x.uid === a.uid);
+            if (!w) continue;
+            if (state.pendingRequest && state.pendingRequest.workerUid === w.uid) {
+              openRequestModal();
+              return;
+            }
+            sfx.click();
+            const lines = w.morale >= 80
+              ? ['🔥 Harika gidiyoruz!', '💪 Kodlar akıyor!', '😊 Bu ofisi seviyorum!']
+              : (w.energy < 40 ? ['😴 Biraz kahve lazım...', '☕ Mola vakti geliyor'] : ['💻 Çalışmaya devam!', '🎮 Güzel oyun olacak!']);
+            a.speech = lines[Math.floor(Math.random() * lines.length)];
+            a.speechTimer = 2.6;
+            return;
+          }
+        }
+
+        // Check office cat
+        const cp = iso(cat.gx, cat.gy, 0.2);
+        if (Math.hypot(cx - cp.x, cy - cp.y) < 28) {
+          sfx.req();
+          spawnFloater(cat.gx, cat.gy, 0.9, '🐾 Miyav!', '#d97706');
+          getAllWorkers().forEach(w => w.morale = Math.min(100, w.morale + 1));
+        }
+      }
+
+      // ============================================================
+      // MAIN REAL-TIME GAME LOOP (AUTO-FLOWING!)
+      // ============================================================
+      function loop(now) {
+        const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        // Update floaters
+        for (let i = floaters.length - 1; i >= 0; i--) {
+          floaters[i].gz += dt * 0.75;
+          floaters[i].life -= dt;
+          if (floaters[i].life <= 0) floaters.splice(i, 1);
+        }
+
+        // Update living office characters
+        updateActors(dt);
+
+        // Continuous automatic day flow!
+        const blocked = paused || state.bankrupt || !!state.pendingLaunch;
+        if (!blocked) {
+          const secPerDay = speed === 1 ? 2.4 : (speed === 2 ? 1.15 : 0.55);
+          dayProgress += dt / secPerDay;
+          if (dayProgress >= 1) {
+            dayProgress -= 1;
+            processDay();
+          }
+          document.getElementById('hudDayProg').style.width = Math.round(dayProgress * 100) + '%';
+        }
+
+        // Periodic auto-save
+        saveAccum += dt;
+        if (saveAccum >= 5) {
+          saveAccum = 0;
+          saveState();
+        }
+
+        renderScene(now / 1000);
+        requestAnimationFrame(loop);
+      }
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
       function init() {
         state = loadState();
+        syncActors();
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
-        document.getElementById('btnNextDay').addEventListener('click', () => {
+        document.getElementById('btnPause').addEventListener('click', () => {
           sfx.click();
-          advanceDay();
-        });
-
-        document.getElementById('btnPlayPause').addEventListener('click', () => {
-          sfx.click();
-          if (isPlaying) stopPlay();
-          else startPlay();
+          paused = !paused;
+          renderHUD();
         });
 
         document.getElementById('btnSpeed').addEventListener('click', () => {
           sfx.click();
-          speedMode = speedMode === 1 ? 2 : 1;
-          if (isPlaying) startPlay();
-          else updateTimeButtons();
+          speed = speed === 1 ? 2 : (speed === 2 ? 3 : 1);
+          if (paused) paused = false;
+          renderHUD();
         });
 
         document.getElementById('btnSound').addEventListener('click', () => {
@@ -2034,9 +3151,11 @@
           if (soundOn) sfx.click();
         });
 
-        document.querySelectorAll('.nav-item').forEach(btn => {
+        document.getElementById('btnTickerNews').addEventListener('click', () => openSheet('market'));
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-sheet');
+            const target = btn.dataset.sheet;
             if (activeSheet === target) closeSheet();
             else openSheet(target);
           });
@@ -2047,26 +3166,31 @@
           if (e.target.id === 'mainSheet') closeSheet();
         });
 
+        document.getElementById('btnCloseEvent').addEventListener('click', () => {
+          document.getElementById('eventSheet').classList.remove('open');
+        });
+        document.getElementById('eventSheet').addEventListener('click', e => {
+          if (e.target.id === 'eventSheet') document.getElementById('eventSheet').classList.remove('open');
+        });
+
         document.getElementById('btnRandTitle').addEventListener('click', () => {
           sfx.click();
           if (state.pendingLaunch) {
-            document.getElementById('inpGameTitle').value = randTitle(state.pendingLaunch.genre, state.pendingLaunch.theme);
+            document.getElementById('inpTitle').value = randTitle(state.pendingLaunch.genre, state.pendingLaunch.theme);
           }
         });
 
         document.getElementById('btnPublish').addEventListener('click', publishGame);
-
-        // Touch / Click on Pixel Office Canvas
-        canvas.addEventListener('pointerdown', handleCanvasTap);
+        canvas.addEventListener('pointerdown', onCanvasTap);
 
         renderHUD();
-        renderStageOverlay();
-        updateTimeButtons();
+        renderStageTop();
 
         if (state.bankrupt) openBankruptModal();
         else if (state.pendingLaunch) openLaunchModal();
 
-        requestAnimationFrame(drawOffice);
+        lastFrameTime = performance.now();
+        requestAnimationFrame(loop);
       }
 
       init();
